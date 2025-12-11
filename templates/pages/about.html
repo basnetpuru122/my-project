@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - A.P. Enterprises{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header" style="background: linear-gradient(135deg, var(--primary-green), var(--green-light)); padding: 80px 0; text-align: center; color: white;">
+    <div class="container">
+        <h1 style="font-size: 48px; margin-bottom: 15px;">About Us</h1>
+        <p style="font-size: 20px; opacity: 0.9;">Learn more about A.P. Enterprises Multi Productions & Supplies Company</p>
+    </div>
+</section>
+
+<!-- Custom Page Content -->
+{% if page %}
+<section style="padding: 80px 0;">
+    <div class="container">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <h2 style="color: var(--primary-green); margin-bottom: 30px; text-align: center;">{{ page.title }}</h2>
+            <div style="line-height: 1.8; color: var(--gray-dark);">
+                {{ page.content|safe }}
+            </div>
+        </div>
+    </div>
+</section>
+{% else %}
+<!-- Default About Content -->
+<section style="padding: 80px 0;">
+    <div class="container">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <h2 style="color: var(--primary-green); margin-bottom: 30px; text-align: center;">Who We Are</h2>
+            <p style="font-size: 18px; line-height: 1.8; color: var(--gray-dark); text-align: justify;">
+                A.P. Enterprises Multi Productions & Supplies Company is a leading business enterprise in Nepal, 
+                specializing in import, export, production, and supply of quality products. With years of experience 
+                in the industry, we have established ourselves as a trusted partner for businesses across various sectors.
+            </p>
+            <p style="font-size: 18px; line-height: 1.8; color: var(--gray-dark); text-align: justify; margin-top: 20px;">
+                Our commitment to excellence, customer satisfaction, and innovation has made us one of the most 
+                reliable companies in the market. We pride ourselves on delivering high-quality products and services 
+                that meet international standards.
+            </p>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Our Mission & Vision -->
+<section style="padding: 80px 0; background: var(--gray-light);">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px;">
+            <div style="background: white; padding: 40px; border-radius: 15px; border-left: 5px solid var(--primary-yellow);">
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-right: 20px;">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 style="color: var(--gray-dark); font-size: 28px; margin: 0;">Our Mission</h3>
+                </div>
+                <p style="color: var(--gray-medium); line-height: 1.8; font-size: 16px;">
+                    To provide high-quality products and services that exceed customer expectations while maintaining 
+                    ethical business practices and contributing to the economic growth of Nepal.
+                </p>
+            </div>
+            
+            <div style="background: white; padding: 40px; border-radius: 15px; border-left: 5px solid var(--primary-green);">
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-right: 20px;">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 style="color: var(--gray-dark); font-size: 28px; margin: 0;">Our Vision</h3>
+                </div>
+                <p style="color: var(--gray-medium); line-height: 1.8; font-size: 16px;">
+                    To become the leading multi-sector enterprise in Nepal, recognized for innovation, quality, 
+                    and excellence in all our business operations and services.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section style="padding: 80px 0;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why Choose Us</h2>
+            <p class="section-subtitle">What makes us different from others</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 50px;">
+            <div style="text-align: center; padding: 30px;">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px;">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h4 style="color: var(--gray-dark); margin-bottom: 10px; font-size: 20px;">Quality Assurance</h4>
+                <p style="color: var(--gray-medium);">All our products meet international quality standards</p>
+            </div>
+            
+            <div style="text-align: center; padding: 30px;">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px;">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h4 style="color: var(--gray-dark); margin-bottom: 10px; font-size: 20px;">Timely Delivery</h4>
+                <p style="color: var(--gray-medium);">We ensure prompt delivery of all orders</p>
+            </div>
+            
+            <div style="text-align: center; padding: 30px;">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px;">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h4 style="color: var(--gray-dark); margin-bottom: 10px; font-size: 20px;">24/7 Support</h4>
+                <p style="color: var(--gray-medium);">Round-the-clock customer service assistance</p>
+            </div>
+            
+            <div style="text-align: center; padding: 30px;">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px;">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <h4 style="color: var(--gray-dark); margin-bottom: 10px; font-size: 20px;">Competitive Prices</h4>
+                <p style="color: var(--gray-medium);">Best value for your money with great deals</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section style="padding: 80px 0; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; text-align: center;">
+    <div class="container">
+        <h2 style="font-size: 42px; margin-bottom: 20px;">Ready to Work With Us?</h2>
+        <p style="font-size: 20px; margin-bottom: 30px;">Let's discuss how we can help your business grow</p>
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'pages:contact' %}" class="btn btn-lg btn-white">
+                <i class="fas fa-envelope"></i> Contact Us
+            </a>
+            <a href="{% url 'store:product_list' %}" class="btn btn-lg btn-outline-white">
+                <i class="fas fa-shopping-bag"></i> View Products
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

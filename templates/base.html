@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}A.P. Enterprises Multi Productions & Supplies Company - Your trusted partner for Import, Export, Productions, and Supplies{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}import, export, productions, supplies, manpower, Nepal business{% endblock %}">
+    <title>{% block title %}A.P. Enterprises Multi Productions & Supplies Company {% endblock %}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    
+    <!-- Header -->
+    <header class="header">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="contact-info">
+                        <span><i class="fas fa-phone"></i> +977-9847257010</span>
+                        <span><i class="fas fa-envelope"></i> info@apmc.com.np</span>
+                    </div>
+                    <div class="top-links">
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'accounts:dashboard' %}"><i class="fas fa-user"></i> {{ user.username }}</a>
+                            <a href="{% url 'accounts:logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        {% else %}
+                            <a href="{% url 'accounts:login' %}"><i class="fas fa-sign-in-alt"></i> Login</a>
+                            <a href="{% url 'accounts:signup' %}"><i class="fas fa-user-plus"></i> Sign Up</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo">
+                        <a href="{% url 'pages:home' %}">
+                            <h1>A.P. ENTERPRISES</h1>
+                            <p>Multi Productions & Supplies Company </p>
+                        </a>
+                    </div>
+                    
+                    <div class="nav-menu" id="navMenu">
+                        <ul class="nav-links">
+                            <li><a href="{% url 'pages:home' %}" class="active"><i class="fas fa-home"></i> Home</a></li>
+                            <li><a href="{% url 'pages:about' %}"><i class="fas fa-info-circle"></i> About</a></li>
+                            <li class="dropdown">
+                                <a href="#" class="dropbtn"><i class="fas fa-box"></i> Services <i class="fas fa-chevron-down"></i></a>
+                                <div class="dropdown-content">
+                                    <a href="{% url 'pages:import' %}"><i class="fas fa-download"></i> Import</a>
+                                    <a href="{% url 'pages:export' %}"><i class="fas fa-upload"></i> Export</a>
+                                    <a href="{% url 'pages:productions' %}"><i class="fas fa-industry"></i> Productions</a>
+                                    <a href="{% url 'pages:supplies' %}"><i class="fas fa-boxes"></i> Supplies</a>
+                                </div>
+                            </li>
+                            <li><a href="{% url 'pages:manpower' %}"><i class="fas fa-users"></i> Manpower</a></li>
+                            <li><a href="{% url 'pages:team' %}"><i class="fas fa-user-tie"></i> Our Team</a></li>
+                            <li><a href="{% url 'store:product_list' %}"><i class="fas fa-shopping-bag"></i> Shop</a></li>
+                            <li><a href="{% url 'pages:contact' %}"><i class="fas fa-envelope"></i> Contact</a></li>
+                        </ul>
+                        
+                        <div class="nav-icons">
+                            <a href="{% url 'store:wishlist' %}" class="icon-btn" title="Wishlist">
+                                <i class="fas fa-heart"></i>
+                            </a>
+                            <a href="{% url 'cart:cart_detail' %}" class="icon-btn cart-btn" title="Cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span class="cart-count">{{ cart_items_count|default:0 }}</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            <span>{{ message }}</span>
+            <button class="close-alert">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>About Us</h3>
+                    <p>A.P. Enterprises Multi Productions & Supplies Company - Your trusted partner for quality products and services.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{% url 'pages:about' %}">About Us</a></li>
+                        <li><a href="{% url 'pages:team' %}">Our Team</a></li>
+                        <li><a href="{% url 'pages:import' %}">Import</a></li>
+                        <li><a href="{% url 'pages:export' %}">Export</a></li>
+                        <li><a href="{% url 'pages:manpower' %}">Manpower</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="{% url 'pages:contact' %}">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-map-marker-alt"></i> 32-Kathmandu, Nepal</li>
+                        <li><i class="fas fa-phone"></i> +977-9842957179</li>
+                        <li><i class="fas fa-envelope"></i> info@apmc.com.np</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 A.P. Enterprises Multi Productions & Supplies Company Pvt. Ltd.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

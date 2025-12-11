@@ -1,0 +1,602 @@
+/* ========================================
+   RESPONSIVE DESIGN SYSTEM
+   Mobile & Tablet Friendly Styles
+   ======================================== */
+
+/* Color Variables */
+:root {
+    --primary-yellow: #FFD700;
+    --primary-green: #28a745;
+    --primary-white: #FFFFFF;
+    --gray-dark: #333;
+    --gray-medium: #666;
+    --gray-light: #f8f9fa;
+    --yellow-light: #fff4cc;
+    --green-light: #d4edda;
+    --transition: all 0.3s ease;
+}
+
+/* ========================================
+   BASE RESPONSIVE STYLES
+   ======================================== */
+
+/* Ensure proper box sizing */
+* {
+    box-sizing: border-box;
+}
+
+/* Responsive Images */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Responsive Tables */
+table {
+    width: 100%;
+    overflow-x: auto;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    table {
+        font-size: 14px;
+    }
+}
+
+/* ========================================
+   MOBILE NAVIGATION (Hamburger Menu)
+   ======================================== */
+
+.mobile-menu-toggle {
+    display: none;
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 24px;
+    position: relative;
+    z-index: 1001;
+}
+
+@media (max-width: 992px) {
+    .mobile-menu-toggle {
+        display: block;
+    }
+    
+    /* Hide desktop menu on mobile */
+    .desktop-menu {
+        display: none !important;
+    }
+    
+    /* Mobile menu styles */
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 280px;
+        height: 100vh;
+        background: white;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        transition: left 0.3s ease;
+        z-index: 1000;
+        overflow-y: auto;
+        padding: 20px;
+    }
+    
+    .mobile-menu.active {
+        left: 0;
+    }
+    
+    .mobile-menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(0,0,0,0.5);
+        display: none;
+        z-index: 999;
+    }
+    
+    .mobile-menu-overlay.active {
+        display: block;
+    }
+    
+    .mobile-menu ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .mobile-menu li {
+        margin-bottom: 10px;
+    }
+    
+    .mobile-menu a {
+        display: block;
+        padding: 12px 15px;
+        color: var(--gray-dark);
+        text-decoration: none;
+        border-radius: 8px;
+        transition: var(--transition);
+    }
+    
+    .mobile-menu a:hover {
+        background: var(--green-light);
+        color: var(--primary-green);
+    }
+}
+
+/* ========================================
+   RESPONSIVE TYPOGRAPHY
+   ======================================== */
+
+/* Desktop */
+h1 { font-size: 36px; }
+h2 { font-size: 30px; }
+h3 { font-size: 24px; }
+h4 { font-size: 20px; }
+h5 { font-size: 18px; }
+h6 { font-size: 16px; }
+p, body { font-size: 16px; }
+
+/* Tablet */
+@media (max-width: 992px) {
+    h1 { font-size: 32px; }
+    h2 { font-size: 26px; }
+    h3 { font-size: 22px; }
+    h4 { font-size: 18px; }
+    h5 { font-size: 16px; }
+    h6 { font-size: 14px; }
+    p, body { font-size: 15px; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    h1 { font-size: 28px; }
+    h2 { font-size: 24px; }
+    h3 { font-size: 20px; }
+    h4 { font-size: 18px; }
+    h5 { font-size: 16px; }
+    h6 { font-size: 14px; }
+    p, body { font-size: 14px; }
+}
+
+/* ========================================
+   RESPONSIVE CONTAINERS
+   ======================================== */
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 10px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE GRIDS
+   ======================================== */
+
+/* Auto-responsive grid */
+.responsive-grid {
+    display: grid;
+    gap: 20px;
+}
+
+/* Desktop - 4 columns */
+@media (min-width: 1200px) {
+    .responsive-grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Tablet - 2-3 columns */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .responsive-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile - 1 column */
+@media (max-width: 767px) {
+    .responsive-grid-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .responsive-grid {
+        gap: 15px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE BUTTONS
+   ======================================== */
+
+.btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+        width: 100%; /* Full width on mobile */
+    }
+    
+    .btn-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .btn-group .btn {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   RESPONSIVE FORMS
+   ======================================== */
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 16px; /* Prevents zoom on iOS */
+    border: 2px solid #ddd;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .form-control {
+        padding: 10px 12px;
+    }
+    
+    .form-row {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE CARDS
+   ======================================== */
+
+.card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+@media (max-width: 768px) {
+    .card {
+        border-radius: 10px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE SPACING
+   ======================================== */
+
+/* Desktop spacing */
+.section {
+    padding: 80px 0;
+}
+
+.mb-1 { margin-bottom: 10px; }
+.mb-2 { margin-bottom: 20px; }
+.mb-3 { margin-bottom: 30px; }
+.mb-4 { margin-bottom: 40px; }
+.mb-5 { margin-bottom: 50px; }
+
+/* Tablet spacing */
+@media (max-width: 992px) {
+    .section {
+        padding: 60px 0;
+    }
+    
+    .mb-3 { margin-bottom: 25px; }
+    .mb-4 { margin-bottom: 35px; }
+    .mb-5 { margin-bottom: 45px; }
+}
+
+/* Mobile spacing */
+@media (max-width: 768px) {
+    .section {
+        padding: 40px 0;
+    }
+    
+    .mb-1 { margin-bottom: 8px; }
+    .mb-2 { margin-bottom: 15px; }
+    .mb-3 { margin-bottom: 20px; }
+    .mb-4 { margin-bottom: 30px; }
+    .mb-5 { margin-bottom: 40px; }
+}
+
+/* ========================================
+   TOUCH-FRIENDLY INTERACTIONS
+   ======================================== */
+
+/* Larger tap targets for mobile */
+@media (max-width: 768px) {
+    a, button, input[type="submit"], input[type="button"] {
+        min-height: 44px; /* Apple's recommended tap target size */
+        min-width: 44px;
+    }
+}
+
+/* Remove hover effects on touch devices */
+@media (hover: none) {
+    .hover-effect:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
+
+/* ========================================
+   RESPONSIVE TABLES
+   ======================================== */
+
+@media (max-width: 768px) {
+    .responsive-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .responsive-table table {
+        min-width: 600px;
+    }
+    
+    /* Stack table on very small screens */
+    .stack-table {
+        display: block;
+    }
+    
+    .stack-table thead {
+        display: none;
+    }
+    
+    .stack-table tbody,
+    .stack-table tr,
+    .stack-table td {
+        display: block;
+        width: 100%;
+    }
+    
+    .stack-table tr {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 10px;
+    }
+    
+    .stack-table td {
+        text-align: right;
+        padding: 10px;
+        position: relative;
+        padding-left: 50%;
+    }
+    
+    .stack-table td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        font-weight: bold;
+        text-align: left;
+    }
+}
+
+/* ========================================
+   RESPONSIVE MODALS
+   ======================================== */
+
+@media (max-width: 768px) {
+    .modal {
+        width: 95%;
+        max-width: 95%;
+        margin: 20px auto;
+    }
+    
+    .modal-content {
+        padding: 20px;
+    }
+}
+
+/* ========================================
+   STICKY ELEMENTS
+   ======================================== */
+
+@media (max-width: 768px) {
+    .sticky-element {
+        position: static !important; /* Remove sticky on mobile */
+    }
+}
+
+/* ========================================
+   RESPONSIVE IMAGES & MEDIA
+   ======================================== */
+
+/* Responsive images */
+.responsive-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Responsive videos */
+.responsive-video {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+}
+
+.responsive-video iframe,
+.responsive-video object,
+.responsive-video embed {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+/* Hide on mobile */
+@media (max-width: 768px) {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+/* Show only on mobile */
+.show-mobile {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .show-mobile {
+        display: block !important;
+    }
+}
+
+/* Hide on tablet */
+@media (min-width: 769px) and (max-width: 992px) {
+    .hide-tablet {
+        display: none !important;
+    }
+}
+
+/* Text alignment */
+@media (max-width: 768px) {
+    .mobile-text-center {
+        text-align: center !important;
+    }
+    
+    .mobile-text-left {
+        text-align: left !important;
+    }
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    * {
+        background: white !important;
+        color: black !important;
+    }
+}
+
+/* ========================================
+   LANDSCAPE ORIENTATION
+   ======================================== */
+
+@media (max-width: 768px) and (orientation: landscape) {
+    .section {
+        padding: 30px 0;
+    }
+    
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+}
+
+/* ========================================
+   HIGH DPI SCREENS (Retina)
+   ======================================== */
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* Use higher resolution images */
+    .retina-img {
+        image-rendering: -webkit-optimize-contrast;
+    }
+}
+
+/* ========================================
+   ACCESSIBILITY IMPROVEMENTS
+   ======================================== */
+
+/* Focus states for keyboard navigation */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid var(--primary-yellow);
+    outline-offset: 2px;
+}
+
+/* Skip to main content link */
+.skip-to-main {
+    position: absolute;
+    left: -9999px;
+    z-index: 999;
+}
+
+.skip-to-main:focus {
+    left: 10px;
+    top: 10px;
+    background: var(--primary-green);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+/* ========================================
+   PERFORMANCE OPTIMIZATIONS
+   ======================================== */
+
+/* Use transform for better performance */
+.animate-transform {
+    will-change: transform;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

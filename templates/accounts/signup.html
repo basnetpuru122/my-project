@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sign Up - A.P. Enterprises{% endblock %}
+
+{% block content %}
+<!-- Signup Section -->
+<section style="padding: 80px 0; background: linear-gradient(135deg, rgba(40, 167, 69, 0.05), rgba(255, 215, 0, 0.05)); min-height: 100vh; display: flex; align-items: center;">
+    <div class="container">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <!-- Card Container -->
+            <div style="background: white; padding: 50px; border-radius: 15px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); border-top: 5px solid var(--primary-green);">
+                
+                <!-- Header -->
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);">
+                        <i class="fas fa-user-plus" style="font-size: 32px; color: white;"></i>
+                    </div>
+                    <h2 style="color: var(--primary-green); font-size: 32px; margin-bottom: 10px;">Create Account</h2>
+                    <p style="color: var(--gray-medium); font-size: 16px;">Join A.P. Enterprises today</p>
+                </div>
+                
+                <!-- Signup Form -->
+                <form method="post" style="margin-top: 30px;">
+                    {% csrf_token %}
+                    
+                    <!-- Name Fields -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                        <div>
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px; font-size: 14px;">
+                                <i class="fas fa-user" style="color: var(--primary-green); margin-right: 5px;"></i>
+                                First Name
+                            </label>
+                            <input type="text" name="first_name" 
+                                   style="width: 100%; padding: 14px 15px; border: 2px solid var(--gray-border); border-radius: 8px; font-size: 15px; transition: var(--transition);"
+                                   onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(40, 167, 69, 0.1)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'; this.style.boxShadow='none'"
+                                   placeholder="John">
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px; font-size: 14px;">
+                                <i class="fas fa-user" style="color: var(--primary-green); margin-right: 5px;"></i>
+                                Last Name
+                            </label>
+                            <input type="text" name="last_name" 
+                                   style="width: 100%; padding: 14px 15px; border: 2px solid var(--gray-border); border-radius: 8px; font-size: 15px; transition: var(--transition);"
+                                   onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(40, 167, 69, 0.1)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'; this.style.boxShadow='none'"
+                                   placeholder="Doe">
+                        </div>
+                    </div>
+                    
+                    <!-- Username -->
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px; font-size: 14px;">
+                            <i class="fas fa-at" style="color: var(--primary-green); margin-right: 5px;"></i>
+                            Username <span style="color: red;">*</span>
+                        </label>
+                        <input type="text" name="username" required 
+                               style="width: 100%; padding: 14px 15px; border: 2px solid var(--gray-border); border-radius: 8px; font-size: 15px; transition: var(--transition);"
+                               onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(40, 167, 69, 0.1)'"
+                               onblur="this.style.borderColor='var(--gray-border)'; this.style.boxShadow='none'"
+                               placeholder="johndoe">
+                        <small style="color: var(--gray-medium); display: block; margin-top: 5px; font-size: 12px;">
+                            Choose a unique username for your account
+                        </small>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px; font-size: 14px;">
+                            <i class="fas fa-envelope" style="color: var(--primary-green); margin-right: 5px;"></i>
+                            Email Address <span style="color: red;">*</span>
+                        </label>
+                        <input type="email" name="email" required 
+                               style="width: 100%; padding: 14px 15px; border: 2px solid var(--gray-border); border-radius: 8px; font-size: 15px; transition: var(--transition);"
+                               onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(40, 167, 69, 0.1)'"
+                               onblur="this.style.borderColor='var(--gray-border)'; this.style.boxShadow='none'"
+                               placeholder="john@example.com">
+                    </div>
+                    
+                    <!-- Password -->
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px; font-size: 14px;">
+                            <i class="fas fa-lock" style="color: var(--primary-green); margin-right: 5px;"></i>
+                            Password <span style="color: red;">*</span>
+                        </label>
+                        <input type="password" name="password" required 
+                               style="width: 100%; padding: 14px 15px; border: 2px solid var(--gray-border); border-radius: 8px; font-size: 15px; transition: var(--transition);"
+                               onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(40, 167, 69, 0.1)'"
+                               onblur="this.style.borderColor='var(--gray-border)'; this.style.boxShadow='none'"
+                               placeholder="••••••••">
+                        <small style="color: var(--gray-medium); display: block; margin-top: 5px; font-size: 12px;">
+                            Minimum 8 characters
+                        </small>
+                    </div>
+                    
+                    <!-- Confirm Password -->
+                    <div style="margin-bottom: 25px;">
+                        <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px; font-size: 14px;">
+                            <i class="fas fa-lock" style="color: var(--primary-green); margin-right: 5px;"></i>
+                            Confirm Password <span style="color: red;">*</span>
+                        </label>
+                        <input type="password" name="password2" required 
+                               style="width: 100%; padding: 14px 15px; border: 2px solid var(--gray-border); border-radius: 8px; font-size: 15px; transition: var(--transition);"
+                               onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(40, 167, 69, 0.1)'"
+                               onblur="this.style.borderColor='var(--gray-border)'; this.style.boxShadow='none'"
+                               placeholder="••••••••">
+                    </div>
+                    
+                    <!-- Terms Checkbox -->
+                    <div style="margin-bottom: 25px;">
+                        <label style="display: flex; align-items: start; cursor: pointer;">
+                            <input type="checkbox" required 
+                                   style="width: 18px; height: 18px; margin-right: 10px; margin-top: 2px; cursor: pointer; accent-color: var(--primary-green);">
+                            <span style="color: var(--gray-dark); font-size: 14px; line-height: 1.5;">
+                                I agree to the <a href="#" style="color: var(--primary-green); text-decoration: underline;">Terms & Conditions</a> 
+                                and <a href="#" style="color: var(--primary-green); text-decoration: underline;">Privacy Policy</a>
+                            </span>
+                        </label>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" 
+                            style="width: 100%; padding: 16px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: var(--transition); box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);"
+                            onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(40, 167, 69, 0.4)'"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(40, 167, 69, 0.3)'">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+                
+                <!-- Divider -->
+                <div style="display: flex; align-items: center; margin: 30px 0;">
+                    <div style="flex: 1; height: 1px; background: var(--gray-border);"></div>
+                    <span style="padding: 0 15px; color: var(--gray-medium); font-size: 14px;">OR</span>
+                    <div style="flex: 1; height: 1px; background: var(--gray-border);"></div>
+                </div>
+                
+                <!-- Social Signup (Optional) -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 25px;">
+                    <button type="button" 
+                            style="padding: 12px; background: white; border: 2px solid var(--gray-border); border-radius: 8px; color: var(--gray-dark); font-weight: 600; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 8px;"
+                            onmouseover="this.style.borderColor='var(--primary-green)'; this.style.color='var(--primary-green)'"
+                            onmouseout="this.style.borderColor='var(--gray-border)'; this.style.color='var(--gray-dark)'">
+                        <i class="fab fa-google" style="font-size: 18px;"></i> Google
+                    </button>
+                    
+                    <button type="button" 
+                            style="padding: 12px; background: white; border: 2px solid var(--gray-border); border-radius: 8px; color: var(--gray-dark); font-weight: 600; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 8px;"
+                            onmouseover="this.style.borderColor='var(--primary-green)'; this.style.color='var(--primary-green)'"
+                            onmouseout="this.style.borderColor='var(--gray-border)'; this.style.color='var(--gray-dark)'">
+                        <i class="fab fa-facebook-f" style="font-size: 18px;"></i> Facebook
+                    </button>
+                </div>
+                
+                <!-- Login Link -->
+                <p style="text-align: center; color: var(--gray-medium); font-size: 15px; margin-top: 25px;">
+                    Already have an account? 
+                    <a href="{% url 'accounts:login' %}" 
+                       style="color: var(--primary-green); font-weight: 600; text-decoration: none; transition: var(--transition);"
+                       onmouseover="this.style.color='var(--green-dark)'; this.style.textDecoration='underline'"
+                       onmouseout="this.style.color='var(--primary-green)'; this.style.textDecoration='none'">
+                        Login Here
+                    </a>
+                </p>
+            </div>
+            
+            <!-- Back to Home -->
+            <div style="text-align: center; margin-top: 25px;">
+                <a href="{% url 'pages:home' %}" 
+                   style="color: var(--gray-medium); font-size: 14px; text-decoration: none; transition: var(--transition); display: inline-flex; align-items: center; gap: 5px;"
+                   onmouseover="this.style.color='var(--primary-green)'"
+                   onmouseout="this.style.color='var(--gray-medium)'">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,244 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shopping Cart - A.P. Enterprises{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--primary-green), var(--green-light)); padding: 60px 0; text-align: center; color: white;">
+    <div class="container">
+        <h1 style="font-size: 42px; margin-bottom: 10px;"><i class="fas fa-shopping-cart"></i> Shopping Cart</h1>
+        <p style="font-size: 18px; opacity: 0.9;">Review your items before checkout</p>
+    </div>
+</section>
+
+<!-- Cart Content -->
+<section style="padding: 80px 0; background: var(--gray-light);">
+    <div class="container">
+        {% if cart and cart.items.all %}
+        <div style="display: grid; grid-template-columns: 1fr 400px; gap: 30px;">
+            <!-- Cart Items -->
+            <div>
+                <div style="background: white; border-radius: 10px; padding: 30px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                    <h2 style="color: var(--gray-dark); margin-bottom: 25px; font-size: 24px; border-bottom: 2px solid var(--primary-yellow); padding-bottom: 15px;">
+                        Cart Items ({{ cart.items.count }})
+                    </h2>
+                    
+                    {% for item in cart.items.all %}
+                    <div style="display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--gray-border);">
+                        <!-- Product Image -->
+                        <div style="width: 120px; height: 120px; flex-shrink: 0;">
+                            {% if item.product.images.first %}
+                            <img src="{{ item.product.images.first.image.url }}" alt="{{ item.product.name }}" 
+                                 style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px; border: 2px solid var(--gray-border);">
+                            {% else %}
+                            <div style="width: 100%; height: 100%; background: var(--gray-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--gray-medium);">
+                                <i class="fas fa-image" style="font-size: 32px;"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Product Details -->
+                        <div style="flex: 1;">
+                            <h3 style="color: var(--gray-dark); margin-bottom: 8px; font-size: 18px;">
+                                <a href="{% url 'store:product_detail' item.product.slug %}" 
+                                   style="color: var(--gray-dark); text-decoration: none; transition: var(--transition);"
+                                   onmouseover="this.style.color='var(--primary-green)'"
+                                   onmouseout="this.style.color='var(--gray-dark)'">
+                                    {{ item.product.name }}
+                                </a>
+                            </h3>
+                            
+                            {% if item.product.sku %}
+                            <p style="color: var(--gray-medium); font-size: 14px; margin-bottom: 8px;">SKU: {{ item.product.sku }}</p>
+                            {% endif %}
+                            
+                            <div style="display: flex; align-items: center; gap: 15px; margin-top: 15px;">
+                                <!-- Quantity Controls -->
+                                <div style="display: flex; align-items: center; border: 2px solid var(--gray-border); border-radius: 8px; overflow: hidden;">
+                                    <form method="post" action="{% url 'cart:update_cart_item' item.id %}" style="display: inline;">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="quantity" value="{{ item.quantity|add:'-1' }}">
+                                        <button type="submit" {% if item.quantity <= 1 %}disabled{% endif %}
+                                                style="padding: 8px 12px; background: var(--gray-light); border: none; cursor: pointer; transition: var(--transition);"
+                                                onmouseover="this.style.background='var(--primary-yellow)'"
+                                                onmouseout="this.style.background='var(--gray-light)'">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                    </form>
+                                    
+                                    <span style="padding: 8px 20px; background: white; font-weight: 600; color: var(--gray-dark);">
+                                        {{ item.quantity }}
+                                    </span>
+                                    
+                                    <form method="post" action="{% url 'cart:update_cart_item' item.id %}" style="display: inline;">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="quantity" value="{{ item.quantity|add:'1' }}">
+                                        <button type="submit" {% if item.quantity >= item.product.stock %}disabled{% endif %}
+                                                style="padding: 8px 12px; background: var(--gray-light); border: none; cursor: pointer; transition: var(--transition);"
+                                                onmouseover="this.style.background='var(--primary-yellow)'"
+                                                onmouseout="this.style.background='var(--gray-light)'">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                                
+                                <!-- Stock Info -->
+                                {% if item.product.stock <= 5 %}
+                                <span style="color: #dc3545; font-size: 14px; font-weight: 600;">
+                                    <i class="fas fa-exclamation-triangle"></i> Only {{ item.product.stock }} left
+                                </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Price & Remove -->
+                        <div style="text-align: right; min-width: 150px;">
+                            <div style="margin-bottom: 15px;">
+                                <div style="font-size: 20px; font-weight: 700; color: var(--primary-green);">
+                                    NPR {{ item.total_price }}
+                                </div>
+                                <div style="font-size: 14px; color: var(--gray-medium);">
+                                    NPR {{ item.product.price }} each
+                                </div>
+                            </div>
+                            
+                            <form method="post" action="{% url 'cart:remove_from_cart' item.id %}" 
+                                  onsubmit="return confirm('Remove this item from cart?');">
+                                {% csrf_token %}
+                                <button type="submit" 
+                                        style="padding: 8px 16px; background: white; border: 2px solid #dc3545; color: #dc3545; border-radius: 5px; cursor: pointer; transition: var(--transition); font-size: 14px; font-weight: 600;"
+                                        onmouseover="this.style.background='#dc3545'; this.style.color='white'"
+                                        onmouseout="this.style.background='white'; this.style.color='#dc3545'">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    
+                    <!-- Clear Cart -->
+                    <div style="margin-top: 20px; text-align: right;">
+                        <form method="post" action="{% url 'cart:clear_cart' %}" style="display: inline;"
+                              onsubmit="return confirm('Clear all items from cart?');">
+                            {% csrf_token %}
+                            <button type="submit" 
+                                    style="padding: 10px 20px; background: white; border: 2px solid var(--gray-medium); color: var(--gray-medium); border-radius: 5px; cursor: pointer; transition: var(--transition); font-weight: 600;"
+                                    onmouseover="this.style.borderColor='#dc3545'; this.style.color='#dc3545'"
+                                    onmouseout="this.style.borderColor='var(--gray-medium)'; this.style.color='var(--gray-medium)'">
+                                <i class="fas fa-trash-alt"></i> Clear Cart
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cart Summary -->
+            <div>
+                <div style="background: white; border-radius: 10px; padding: 30px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); position: sticky; top: 100px;">
+                    <h3 style="color: var(--gray-dark); margin-bottom: 25px; font-size: 22px; border-bottom: 2px solid var(--primary-yellow); padding-bottom: 15px;">
+                        Order Summary
+                    </h3>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; color: var(--gray-dark);">
+                            <span>Subtotal ({{ cart.items.count }} items):</span>
+                            <span style="font-weight: 600;">NPR {{ cart.subtotal }}</span>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; color: var(--gray-dark);">
+                            <span>Shipping:</span>
+                            <span style="font-weight: 600; color: var(--primary-green);">Free</span>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; color: var(--gray-dark);">
+                            <span>Tax:</span>
+                            <span style="font-weight: 600;">NPR 0</span>
+                        </div>
+                    </div>
+                    
+                    <div style="border-top: 2px solid var(--gray-border); padding-top: 20px; margin-bottom: 25px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 18px; font-weight: 700; color: var(--gray-dark);">Total:</span>
+                            <span style="font-size: 26px; font-weight: 700; color: var(--primary-green);">NPR {{ cart.total }}</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Checkout Button -->
+                    <a href="{% url 'orders:checkout' %}" 
+                       style="display: block; width: 100%; padding: 16px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; text-align: center; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 16px; transition: var(--transition); box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3); margin-bottom: 15px;"
+                       onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(40, 167, 69, 0.4)'"
+                       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(40, 167, 69, 0.3)'">
+                        <i class="fas fa-lock"></i> Proceed to Checkout
+                    </a>
+                    
+                    <a href="{% url 'store:product_list' %}" 
+                       style="display: block; width: 100%; padding: 14px; background: white; border: 2px solid var(--primary-green); color: var(--primary-green); text-align: center; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; transition: var(--transition);"
+                       onmouseover="this.style.background='var(--primary-green)'; this.style.color='white'"
+                       onmouseout="this.style.background='white'; this.style.color='var(--primary-green)'">
+                        <i class="fas fa-shopping-bag"></i> Continue Shopping
+                    </a>
+                    
+                    <!-- Trust Badges -->
+                    <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--gray-border);">
+                        <div style="text-align: center; color: var(--gray-medium); font-size: 13px; line-height: 1.8;">
+                            <div style="margin-bottom: 8px;">
+                                <i class="fas fa-shield-alt" style="color: var(--primary-green);"></i> Secure Checkout
+                            </div>
+                            <div style="margin-bottom: 8px;">
+                                <i class="fas fa-truck" style="color: var(--primary-green);"></i> Free Shipping
+                            </div>
+                            <div>
+                                <i class="fas fa-undo" style="color: var(--primary-green);"></i> Easy Returns
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {% else %}
+        <!-- Empty Cart -->
+        <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+            <div style="background: white; padding: 60px 40px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <div style="width: 120px; height: 120px; background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(255, 215, 0, 0.1)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px;">
+                    <i class="fas fa-shopping-cart" style="font-size: 48px; color: var(--gray-border);"></i>
+                </div>
+                
+                <h2 style="color: var(--gray-dark); margin-bottom: 15px; font-size: 28px;">Your Cart is Empty</h2>
+                <p style="color: var(--gray-medium); font-size: 16px; margin-bottom: 30px; line-height: 1.6;">
+                    Looks like you haven't added any items to your cart yet.<br>
+                    Start shopping and discover our amazing products!
+                </p>
+                
+                <a href="{% url 'store:product_list' %}" 
+                   style="display: inline-block; padding: 16px 40px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 16px; transition: var(--transition); box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);"
+                   onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(40, 167, 69, 0.4)'"
+                   onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(40, 167, 69, 0.3)'">
+                    <i class="fas fa-shopping-bag"></i> Start Shopping
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- You May Also Like -->
+{% if cart and cart.items.all %}
+<section style="padding: 80px 0;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">You May Also Like</h2>
+            <p class="section-subtitle">Complete your order with these products</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; margin-top: 40px;">
+            <!-- Placeholder for related products -->
+            <div style="text-align: center; padding: 40px; background: var(--gray-light); border-radius: 10px; grid-column: 1 / -1;">
+                <p style="color: var(--gray-medium);">Related products will appear here</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

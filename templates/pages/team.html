@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Team - A.P. Enterprises{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--primary-green), var(--green-light)); padding: 80px 0; text-align: center; color: white;">
+    <div class="container">
+        <h1 style="font-size: 48px; margin-bottom: 15px;"><i class="fas fa-users"></i> Our Team</h1>
+        <p style="font-size: 20px; opacity: 0.9;">Meet the Talented People Behind A.P. Enterprises</p>
+    </div>
+</section>
+
+<!-- Team Introduction -->
+<section style="padding: 80px 0;">
+    <div class="container">
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <h2 style="color: var(--primary-green); margin-bottom: 20px; font-size: 36px;">Our Professional Team</h2>
+            <p style="color: var(--gray-medium); font-size: 18px; line-height: 1.8;">
+                We are a dedicated team of professionals committed to delivering excellence in multi-production services, 
+                supplies, import, and export solutions. Our diverse expertise and collaborative approach ensure the best 
+                outcomes for our clients and partners.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Team Members -->
+{% if team_members %}
+<section style="padding: 80px 0; background: var(--gray-light);">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+            {% for member in team_members %}
+            <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                 onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)'"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'">
+                
+                <!-- Photo Section -->
+                <div style="position: relative; height: 350px; overflow: hidden; background: linear-gradient(135deg, var(--primary-green), var(--green-light));">
+                    {% if member.photo %}
+                    <img src="{{ member.photo.url }}" alt="{{ member.name }}" 
+                         style="width: 100%; height: 100%; object-fit: cover; transition: var(--transition);"
+                         onmouseover="this.style.transform='scale(1.05)'"
+                         onmouseout="this.style.transform='scale(1)'">
+                    {% else %}
+                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 120px; font-weight: 700;">
+                        {{ member.name.0|upper }}
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Social Media Overlay -->
+                    {% if member.linkedin or member.twitter or member.facebook %}
+                    <div style="position: absolute; bottom: 20px; left: 0; right: 0; display: flex; justify-content: center; gap: 15px; opacity: 0; transition: var(--transition);"
+                         class="social-links-{{ forloop.counter }}">
+                        {% if member.linkedin %}
+                        <a href="{{ member.linkedin }}" target="_blank"
+                           style="width: 45px; height: 45px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-green); text-decoration: none; font-size: 20px; transition: var(--transition); box-shadow: 0 4px 8px rgba(0,0,0,0.2);"
+                           onmouseover="this.style.background='var(--primary-yellow)'; this.style.color='white'; this.style.transform='translateY(-3px)'"
+                           onmouseout="this.style.background='white'; this.style.color='var(--primary-green)'; this.style.transform='translateY(0)'">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        {% endif %}
+                        
+                        {% if member.twitter %}
+                        <a href="{{ member.twitter }}" target="_blank"
+                           style="width: 45px; height: 45px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-green); text-decoration: none; font-size: 20px; transition: var(--transition); box-shadow: 0 4px 8px rgba(0,0,0,0.2);"
+                           onmouseover="this.style.background='var(--primary-yellow)'; this.style.color='white'; this.style.transform='translateY(-3px)'"
+                           onmouseout="this.style.background='white'; this.style.color='var(--primary-green)'; this.style.transform='translateY(0)'">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        {% endif %}
+                        
+                        {% if member.facebook %}
+                        <a href="{{ member.facebook }}" target="_blank"
+                           style="width: 45px; height: 45px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-green); text-decoration: none; font-size: 20px; transition: var(--transition); box-shadow: 0 4px 8px rgba(0,0,0,0.2);"
+                           onmouseover="this.style.background='var(--primary-yellow)'; this.style.color='white'; this.style.transform='translateY(-3px)'"
+                           onmouseout="this.style.background='white'; this.style.color='var(--primary-green)'; this.style.transform='translateY(0)'">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Info Section -->
+                <div style="padding: 30px;">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h3 style="color: var(--gray-dark); margin-bottom: 5px; font-size: 24px;">{{ member.name }}</h3>
+                        <p style="color: var(--primary-yellow); font-weight: 600; font-size: 16px; margin: 0;">{{ member.position }}</p>
+                    </div>
+                    
+                    <div style="height: 2px; background: linear-gradient(90deg, transparent, var(--primary-green), transparent); margin-bottom: 20px;"></div>
+                    
+                    <p style="color: var(--gray-medium); line-height: 1.8; text-align: center; margin-bottom: 20px;">
+                        {{ member.bio }}
+                    </p>
+                    
+                    {% if member.email or member.phone %}
+                    <div style="border-top: 1px solid var(--gray-border); padding-top: 20px;">
+                        {% if member.email %}
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <div style="width: 35px; height: 35px; background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(255, 215, 0, 0.1)); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fas fa-envelope" style="color: var(--primary-green); font-size: 14px;"></i>
+                            </div>
+                            <a href="mailto:{{ member.email }}" 
+                               style="color: var(--gray-dark); text-decoration: none; font-size: 14px; transition: var(--transition);"
+                               onmouseover="this.style.color='var(--primary-green)'"
+                               onmouseout="this.style.color='var(--gray-dark)'">
+                                {{ member.email }}
+                            </a>
+                        </div>
+                        {% endif %}
+                        
+                        {% if member.phone %}
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 35px; height: 35px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(40, 167, 69, 0.1)); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fas fa-phone" style="color: var(--primary-yellow); font-size: 14px;"></i>
+                            </div>
+                            <a href="tel:{{ member.phone }}" 
+                               style="color: var(--gray-dark); text-decoration: none; font-size: 14px; transition: var(--transition);"
+                               onmouseover="this.style.color='var(--primary-green)'"
+                               onmouseout="this.style.color='var(--gray-dark)'">
+                                {{ member.phone }}
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% else %}
+<!-- No Team Members -->
+<section style="padding: 80px 0; background: var(--gray-light);">
+    <div class="container">
+        <div style="background: white; padding: 60px 40px; border-radius: 15px; text-align: center; max-width: 600px; margin: 0 auto;">
+            <div style="width: 100px; height: 100px; background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(255, 215, 0, 0.1)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px;">
+                <i class="fas fa-users" style="font-size: 48px; color: var(--gray-border);"></i>
+            </div>
+            <h3 style="color: var(--gray-dark); margin-bottom: 15px; font-size: 28px;">Team Members Coming Soon</h3>
+            <p style="color: var(--gray-medium); line-height: 1.8; font-size: 16px;">
+                We're building an amazing team to serve you better. Check back soon to meet our professionals!
+            </p>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Call to Action -->
+<section style="padding: 80px 0; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; text-align: center;">
+    <div class="container">
+        <h2 style="font-size: 42px; margin-bottom: 20px;">Want to Join Our Team?</h2>
+        <p style="font-size: 20px; margin-bottom: 30px; opacity: 0.9;">We're always looking for talented individuals to join our growing team</p>
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'pages:manpower' %}" 
+               style="display: inline-block; padding: 16px 40px; background: white; color: var(--primary-green); border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 16px; transition: var(--transition);"
+               onmouseover="this.style.background='var(--primary-yellow)'; this.style.color='white'"
+               onmouseout="this.style.background='white'; this.style.color='var(--primary-green)'">
+                <i class="fas fa-briefcase"></i> View Job Openings
+            </a>
+            <a href="{% url 'pages:contact' %}" 
+               style="display: inline-block; padding: 16px 40px; background: transparent; color: white; border: 2px solid white; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 16px; transition: var(--transition);"
+               onmouseover="this.style.background='white'; this.style.color='var(--primary-green)'"
+               onmouseout="this.style.background='transparent'; this.style.color='white'">
+                <i class="fas fa-envelope"></i> Contact Us
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+// Show social links on hover
+document.addEventListener('DOMContentLoaded', function() {
+    const teamCards = document.querySelectorAll('[class^="social-links-"]');
+    
+    teamCards.forEach((socialLinks, index) => {
+        const card = socialLinks.closest('[style*="background: white"]');
+        if (card) {
+            card.addEventListener('mouseenter', function() {
+                socialLinks.style.opacity = '1';
+            });
+            card.addEventListener('mouseleave', function() {
+                socialLinks.style.opacity = '0';
+            });
+        }
+    });
+});
+</script>
+{% endblock %}

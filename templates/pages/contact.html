@@ -1,0 +1,261 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - A.P. Enterprises{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--primary-green), var(--green-light)); padding: 80px 0; text-align: center; color: white;">
+    <div class="container">
+        <h1 style="font-size: 48px; margin-bottom: 15px;"><i class="fas fa-envelope"></i> Contact Us</h1>
+        <p style="font-size: 20px; opacity: 0.9;">We'd love to hear from you. Get in touch with us today!</p>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section style="padding: 80px 0;">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px;">
+            <!-- Contact Form -->
+            <div>
+                <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-top: 5px solid var(--primary-yellow);">
+                    <h2 style="color: var(--primary-green); margin-bottom: 10px; font-size: 28px;">Send us a Message</h2>
+                    <p style="color: var(--gray-medium); margin-bottom: 30px; font-size: 15px;">Fill out the form below and we'll get back to you as soon as possible</p>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <!-- Name -->
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px; font-size: 14px;">
+                                <i class="fas fa-user" style="color: var(--primary-green); margin-right: 5px;"></i>
+                                Full Name <span style="color: red;">*</span>
+                            </label>
+                            <input type="text" name="name" required 
+                                   style="width: 100%; padding: 14px 15px; border: 2px solid var(--gray-border); border-radius: 8px; font-size: 15px; transition: var(--transition);"
+                                   onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(40, 167, 69, 0.1)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'; this.style.boxShadow='none'"
+                                   placeholder="John Doe">
+                        </div>
+                        
+                        <!-- Email -->
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px; font-size: 14px;">
+                                <i class="fas fa-envelope" style="color: var(--primary-green); margin-right: 5px;"></i>
+                                Email Address <span style="color: red;">*</span>
+                            </label>
+                            <input type="email" name="email" required 
+                                   style="width: 100%; padding: 14px 15px; border: 2px solid var(--gray-border); border-radius: 8px; font-size: 15px; transition: var(--transition);"
+                                   onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(40, 167, 69, 0.1)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'; this.style.boxShadow='none'"
+                                   placeholder="john@example.com">
+                        </div>
+                        
+                        <!-- Phone -->
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px; font-size: 14px;">
+                                <i class="fas fa-phone" style="color: var(--primary-green); margin-right: 5px;"></i>
+                                Phone Number
+                            </label>
+                            <input type="tel" name="phone" 
+                                   style="width: 100%; padding: 14px 15px; border: 2px solid var(--gray-border); border-radius: 8px; font-size: 15px; transition: var(--transition);"
+                                   onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(40, 167, 69, 0.1)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'; this.style.boxShadow='none'"
+                                   placeholder="+977-1234567890">
+                        </div>
+                        
+                        <!-- Subject -->
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px; font-size: 14px;">
+                                <i class="fas fa-tag" style="color: var(--primary-green); margin-right: 5px;"></i>
+                                Subject <span style="color: red;">*</span>
+                            </label>
+                            <input type="text" name="subject" required 
+                                   style="width: 100%; padding: 14px 15px; border: 2px solid var(--gray-border); border-radius: 8px; font-size: 15px; transition: var(--transition);"
+                                   onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(40, 167, 69, 0.1)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'; this.style.boxShadow='none'"
+                                   placeholder="How can we help you?">
+                        </div>
+                        
+                        <!-- Message -->
+                        <div style="margin-bottom: 25px;">
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px; font-size: 14px;">
+                                <i class="fas fa-comment" style="color: var(--primary-green); margin-right: 5px;"></i>
+                                Message <span style="color: red;">*</span>
+                            </label>
+                            <textarea name="message" required rows="6"
+                                      style="width: 100%; padding: 14px 15px; border: 2px solid var(--gray-border); border-radius: 8px; font-size: 15px; resize: vertical; transition: var(--transition);"
+                                      onfocus="this.style.borderColor='var(--primary-green)'; this.style.boxShadow='0 0 0 3px rgba(40, 167, 69, 0.1)'"
+                                      onblur="this.style.borderColor='var(--gray-border)'; this.style.boxShadow='none'"
+                                      placeholder="Write your message here..."></textarea>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <button type="submit" 
+                                style="width: 100%; padding: 16px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: var(--transition); box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);"
+                                onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(40, 167, 69, 0.4)'"
+                                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(40, 167, 69, 0.3)'">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Contact Information -->
+            <div>
+                <!-- Company Info Card -->
+                <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 30px; border-left: 5px solid var(--primary-green);">
+                    <h3 style="color: var(--primary-green); margin-bottom: 25px; font-size: 24px;">
+                        <i class="fas fa-building"></i> Our Office
+                    </h3>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <div style="display: flex; align-items: start; margin-bottom: 20px;">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-right: 15px;">
+                                <i class="fas fa-map-marker-alt" style="color: white; font-size: 20px;"></i>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--gray-dark); margin-bottom: 5px; font-size: 16px;">Address</h4>
+                                <p style="color: var(--gray-medium); line-height: 1.6;">
+                                    {% if company_info and company_info.address %}
+                                        {{ company_info.address }}<br>
+                                        {{ company_info.city }}, Nepal
+                                    {% else %}
+                                        pepsikola ,32-Kathmandu, Nepal<br>
+                                        P.O. Box 44000
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: start; margin-bottom: 20px;">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-right: 15px;">
+                                <i class="fas fa-phone" style="color: white; font-size: 20px;"></i>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--gray-dark); margin-bottom: 5px; font-size: 16px;">Phone</h4>
+                                <p style="color: var(--gray-medium); line-height: 1.6;">
+                                    {% if company_info and company_info.phone %}
+                                        {{ company_info.phone }}
+                                    {% else %}
+                                        +977-9847257010<br>
+                                        +977-9842957179
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: start; margin-bottom: 20px;">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-right: 15px;">
+                                <i class="fas fa-envelope" style="color: white; font-size: 20px;"></i>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--gray-dark); margin-bottom: 5px; font-size: 16px;">Email</h4>
+                                <p style="color: var(--gray-medium); line-height: 1.6;">
+                                    info@apmc.com.np<br>
+                                    support@apmc.com.np
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: start;">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-right: 15px;">
+                                <i class="fas fa-clock" style="color: white; font-size: 20px;"></i>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--gray-dark); margin-bottom: 5px; font-size: 16px;">Business Hours</h4>
+                                <p style="color: var(--gray-medium); line-height: 1.6;">
+                                    Monday - Friday: 9:00 AM - 6:00 PM<br>
+                                    Saturday: 10:00 AM - 4:00 PM<br>
+                                    Sunday: Closed
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Department Contacts -->
+                <div style="background: linear-gradient(135deg, rgba(40, 167, 69, 0.05), rgba(255, 215, 0, 0.05)); padding: 30px; border-radius: 15px; border: 2px solid var(--primary-yellow);">
+                    <h3 style="color: var(--primary-green); margin-bottom: 20px; font-size: 20px;">
+                        <i class="fas fa-users"></i> Department Contacts
+                    </h3>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--gray-dark); font-weight: 600;">Sales</span>
+                            <span style="color: var(--gray-medium); font-size: 14px;">sales@apmc.com.np</span>
+                        </div>
+                        <div style="height: 1px; background: var(--gray-border);"></div>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--gray-dark); font-weight: 600;">Support</span>
+                            <span style="color: var(--gray-medium); font-size: 14px;">support@apmc.com.np</span>
+                        </div>
+                        <div style="height: 1px; background: var(--gray-border);"></div>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--gray-dark); font-weight: 600;">HR Department</span>
+                            <span style="color: var(--gray-medium); font-size: 14px;">hr@apmc.com.np</span>
+                        </div>
+                        <div style="height: 1px; background: var(--gray-border);"></div>
+                    </div>
+                    
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--gray-dark); font-weight: 600;">Billing</span>
+                            <span style="color: var(--gray-medium); font-size: 14px;">billing@apmc.com.np</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Social Media -->
+                <div style="margin-top: 30px; text-align: center;">
+                    <h4 style="color: var(--gray-dark); margin-bottom: 15px; font-size: 18px;">Follow Us</h4>
+                    <div style="display: flex; gap: 15px; justify-content: center;">
+                        <a href="#" style="width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: var(--transition); box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);"
+                           onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 4px 12px rgba(40, 167, 69, 0.4)'"
+                           onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(40, 167, 69, 0.3)'">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" style="width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: var(--transition); box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);"
+                           onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 4px 12px rgba(255, 215, 0, 0.4)'"
+                           onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(255, 215, 0, 0.3)'">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" style="width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: var(--transition); box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);"
+                           onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 4px 12px rgba(40, 167, 69, 0.4)'"
+                           onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(40, 167, 69, 0.3)'">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" style="width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: var(--transition); box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);"
+                           onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 4px 12px rgba(255, 215, 0, 0.4)'"
+                           onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(255, 215, 0, 0.3)'">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section (Optional) -->
+<section style="background: var(--gray-light); padding: 60px 0;">
+    <div class="container">
+        <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <h3 style="color: var(--primary-green); margin-bottom: 20px; text-align: center; font-size: 24px;">Find Us on Map</h3>
+            <div style="width: 100%; height: 400px; background: var(--gray-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--gray-medium);">
+                <div style="text-align: center;">
+                    <i class="fas fa-map-marked-alt" style="font-size: 48px; margin-bottom: 15px; color: var(--primary-green);"></i>
+                    <p>Map integration will appear here</p>
+                    <p style="font-size: 14px; margin-top: 10px;">https://maps.app.goo.gl/fGkom1nwE7px1GHM8</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

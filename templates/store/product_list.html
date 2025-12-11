@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shop - A.P. Enterprises{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--primary-green), var(--green-light)); padding: 60px 0; text-align: center; color: white;">
+    <div class="container">
+        <h1 style="font-size: 42px; margin-bottom: 10px;"><i class="fas fa-shopping-bag"></i> Our Products</h1>
+        <p style="font-size: 18px; opacity: 0.9;">Discover quality products for your business needs</p>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section style="padding: 60px 0; background: var(--gray-light);">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 280px 1fr; gap: 30px;">
+            <!-- Sidebar Filters -->
+            <div>
+                <!-- Categories Filter -->
+                <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 20px; border-top: 4px solid var(--primary-green);">
+                    <h3 style="color: var(--primary-green); margin-bottom: 20px; font-size: 18px; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-filter"></i> Categories
+                    </h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 12px;">
+                            <a href="{% url 'store:product_list' %}" 
+                               style="display: block; padding: 10px 15px; color: var(--gray-dark); border-radius: 5px; transition: var(--transition); {% if not request.GET.category %}background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(255, 215, 0, 0.05)); border-left: 3px solid var(--primary-yellow);{% endif %}"
+                               onmouseover="this.style.background='linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(255, 215, 0, 0.05))'; this.style.borderLeft='3px solid var(--primary-yellow)'; this.style.paddingLeft='12px'"
+                               onmouseout="if(!'{% if not request.GET.category %}active{% endif %}') {this.style.background=''; this.style.borderLeft=''; this.style.paddingLeft='15px'}">
+                                <i class="fas fa-th"></i> All Products
+                            </a>
+                        </li>
+                        {% for category in categories %}
+                        <li style="margin-bottom: 12px;">
+                            <a href="?category={{ category.slug }}" 
+                               style="display: block; padding: 10px 15px; color: var(--gray-dark); border-radius: 5px; transition: var(--transition); {% if request.GET.category == category.slug %}background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(255, 215, 0, 0.05)); border-left: 3px solid var(--primary-yellow);{% endif %}"
+                               onmouseover="this.style.background='linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(255, 215, 0, 0.05))'; this.style.borderLeft='3px solid var(--primary-yellow)'; this.style.paddingLeft='12px'"
+                               onmouseout="if('{{ request.GET.category }}' != '{{ category.slug }}') {this.style.background=''; this.style.borderLeft=''; this.style.paddingLeft='15px'}">
+                                {{ category.name }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                
+                <!-- Price Filter -->
+                <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-top: 4px solid var(--primary-yellow);">
+                    <h3 style="color: var(--primary-green); margin-bottom: 20px; font-size: 18px; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-dollar-sign"></i> Price Range
+                    </h3>
+                    <form method="get">
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 5px; font-size: 14px;">Min Price</label>
+                            <input type="number" name="min_price" value="{{ request.GET.min_price }}" placeholder="NPR 0"
+                                   style="width: 100%; padding: 10px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 14px;"
+                                   onfocus="this.style.borderColor='var(--primary-green)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 5px; font-size: 14px;">Max Price</label>
+                            <input type="number" name="max_price" value="{{ request.GET.max_price }}" placeholder="NPR 10000"
+                                   style="width: 100%; padding: 10px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 14px;"
+                                   onfocus="this.style.borderColor='var(--primary-green)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'">
+                        </div>
+                        {% if request.GET.category %}
+                        <input type="hidden" name="category" value="{{ request.GET.category }}">
+                        {% endif %}
+                        <button type="submit" 
+                                style="width: 100%; padding: 12px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; border: none; border-radius: 5px; font-weight: 600; cursor: pointer; transition: var(--transition);"
+                                onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(40, 167, 69, 0.3)'"
+                                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                            <i class="fas fa-check"></i> Apply Filter
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div>
+                <!-- Toolbar -->
+                <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    <div style="color: var(--gray-dark); font-weight: 600;">
+                        <i class="fas fa-box"></i> {{ products.paginator.count }} Products Found
+                    </div>
+                    <form method="get" style="display: flex; align-items: center; gap: 10px;">
+                        <label style="color: var(--gray-dark); font-weight: 600; font-size: 14px;">Sort by:</label>
+                        <select name="sort" onchange="this.form.submit()"
+                                style="padding: 8px 12px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 14px; cursor: pointer;"
+                                onfocus="this.style.borderColor='var(--primary-green)'"
+                                onblur="this.style.borderColor='var(--gray-border)'">
+                            <option value="-created_at" {% if request.GET.sort == '-created_at' or not request.GET.sort %}selected{% endif %}>Newest</option>
+                            <option value="name" {% if request.GET.sort == 'name' %}selected{% endif %}>Name (A-Z)</option>
+                            <option value="-name" {% if request.GET.sort == '-name' %}selected{% endif %}>Name (Z-A)</option>
+                            <option value="price" {% if request.GET.sort == 'price' %}selected{% endif %}>Price (Low to High)</option>
+                            <option value="-price" {% if request.GET.sort == '-price' %}selected{% endif %}>Price (High to Low)</option>
+                        </select>
+                        {% if request.GET.category %}
+                        <input type="hidden" name="category" value="{{ request.GET.category }}">
+                        {% endif %}
+                        {% if request.GET.min_price %}
+                        <input type="hidden" name="min_price" value="{{ request.GET.min_price }}">
+                        {% endif %}
+                        {% if request.GET.max_price %}
+                        <input type="hidden" name="max_price" value="{{ request.GET.max_price }}">
+                        {% endif %}
+                    </form>
+                </div>
+                
+                <!-- Products -->
+                {% if products %}
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px;">
+                    {% for product in products %}
+                    <div class="product-card" style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                         onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'; this.style.transform='translateY(-5px)'"
+                         onmouseout="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+                        <div class="product-image" style="position: relative; height: 250px; overflow: hidden; background: var(--gray-light);">
+                            {% if product.images.first %}
+                            <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}" 
+                                 style="width: 100%; height: 100%; object-fit: cover; transition: var(--transition);">
+                            {% else %}
+                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--gray-medium); font-size: 48px;">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            {% endif %}
+                            
+                            {% if product.discount_percentage %}
+                            <span style="position: absolute; top: 10px; right: 10px; background: var(--primary-yellow); color: white; padding: 5px 10px; border-radius: 5px; font-weight: 600; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                                -{{ product.discount_percentage }}%
+                            </span>
+                            {% endif %}
+                            
+                            {% if product.is_new %}
+                            <span style="position: absolute; top: 10px; left: 10px; background: var(--primary-green); color: white; padding: 5px 10px; border-radius: 5px; font-weight: 600; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                                NEW
+                            </span>
+                            {% endif %}
+                            
+                            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; opacity: 0; transition: var(--transition);"
+                                 class="product-overlay">
+                                <a href="{% url 'store:product_detail' product.slug %}" 
+                                   style="padding: 10px 20px; background: white; color: var(--primary-green); border-radius: 5px; text-decoration: none; font-weight: 600; transition: var(--transition);"
+                                   onmouseover="this.style.background='var(--primary-yellow)'; this.style.color='white'"
+                                   onmouseout="this.style.background='white'; this.style.color='var(--primary-green)'">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div style="padding: 20px;">
+                            <h4 style="margin-bottom: 10px; height: 45px; overflow: hidden;">
+                                <a href="{% url 'store:product_detail' product.slug %}" 
+                                   style="color: var(--gray-dark); text-decoration: none; font-size: 16px; transition: var(--transition);"
+                                   onmouseover="this.style.color='var(--primary-green)'"
+                                   onmouseout="this.style.color='var(--gray-dark)'">
+                                    {{ product.name }}
+                                </a>
+                            </h4>
+                            
+                            <div style="margin-bottom: 15px;">
+                                <span style="font-size: 22px; font-weight: 700; color: var(--primary-green);">NPR {{ product.price }}</span>
+                                {% if product.compare_price %}
+                                <span style="font-size: 16px; color: var(--gray-medium); text-decoration: line-through; margin-left: 8px;">NPR {{ product.compare_price }}</span>
+                                {% endif %}
+                            </div>
+                            
+                            {% if product.stock > 0 %}
+                            <form method="post" action="{% url 'cart:add_to_cart' product.id %}" style="margin-bottom: 0;">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" 
+                                        style="width: 100%; padding: 12px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; border: none; border-radius: 5px; font-weight: 600; cursor: pointer; transition: var(--transition);"
+                                        onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(40, 167, 69, 0.3)'"
+                                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                                    <i class="fas fa-cart-plus"></i> Add to Cart
+                                </button>
+                            </form>
+                            {% else %}
+                            <button disabled 
+                                    style="width: 100%; padding: 12px; background: var(--gray-border); color: var(--gray-medium); border: none; border-radius: 5px; font-weight: 600; cursor: not-allowed;">
+                                <i class="fas fa-times-circle"></i> Out of Stock
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- Pagination -->
+                {% if products.has_other_pages %}
+                <div style="margin-top: 40px; display: flex; justify-content: center; align-items: center; gap: 10px;">
+                    {% if products.has_previous %}
+                    <a href="?page={{ products.previous_page_number }}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}" 
+                       style="padding: 10px 15px; background: white; border: 2px solid var(--primary-green); color: var(--primary-green); border-radius: 5px; text-decoration: none; font-weight: 600; transition: var(--transition);"
+                       onmouseover="this.style.background='var(--primary-green)'; this.style.color='white'"
+                       onmouseout="this.style.background='white'; this.style.color='var(--primary-green)'">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </a>
+                    {% endif %}
+                    
+                    <span style="padding: 10px 20px; background: white; border-radius: 5px; font-weight: 600; color: var(--gray-dark);">
+                        Page {{ products.number }} of {{ products.paginator.num_pages }}
+                    </span>
+                    
+                    {% if products.has_next %}
+                    <a href="?page={{ products.next_page_number }}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}" 
+                       style="padding: 10px 15px; background: white; border: 2px solid var(--primary-green); color: var(--primary-green); border-radius: 5px; text-decoration: none; font-weight: 600; transition: var(--transition);"
+                       onmouseover="this.style.background='var(--primary-green)'; this.style.color='white'"
+                       onmouseout="this.style.background='white'; this.style.color='var(--primary-green)'">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                {% else %}
+                <!-- No Products Found -->
+                <div style="background: white; padding: 60px 40px; border-radius: 10px; text-align: center;">
+                    <div style="width: 100px; height: 100px; background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(255, 215, 0, 0.1)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px;">
+                        <i class="fas fa-search" style="font-size: 40px; color: var(--gray-border);"></i>
+                    </div>
+                    <h3 style="color: var(--gray-dark); margin-bottom: 10px; font-size: 24px;">No Products Found</h3>
+                    <p style="color: var(--gray-medium); margin-bottom: 25px;">Try adjusting your filters or search criteria</p>
+                    <a href="{% url 'store:product_list' %}" 
+                       style="display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; border-radius: 5px; text-decoration: none; font-weight: 600; transition: var(--transition);"
+                       onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(40, 167, 69, 0.3)'"
+                       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        <i class="fas fa-redo"></i> Reset Filters
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Product card overlay effect
+document.addEventListener('DOMContentLoaded', function() {
+    const productCards = document.querySelectorAll('.product-card');
+    productCards.forEach(card => {
+        const overlay = card.querySelector('.product-overlay');
+        const image = card.querySelector('.product-image img');
+        
+        card.addEventListener('mouseenter', function() {
+            if (overlay) overlay.style.opacity = '1';
+            if (image) image.style.transform = 'scale(1.1)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            if (overlay) overlay.style.opacity = '0';
+            if (image) image.style.transform = 'scale(1)';
+        });
+    });
+});
+</script>
+{% endblock %}

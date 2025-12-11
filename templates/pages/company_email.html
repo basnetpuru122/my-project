@@ -1,0 +1,455 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Company Email Access - A.P. Enterprises{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--primary-green), var(--green-light)); padding: 80px 0; text-align: center; color: white;">
+    <div class="container">
+        <h1 style="font-size: 48px; margin-bottom: 15px;"><i class="fas fa-envelope"></i> Company Email Access</h1>
+        <p style="font-size: 20px; opacity: 0.9;">Official Email Accounts - A.P. Enterprises Multi Productions & Supplies</p>
+    </div>
+</section>
+
+<!-- Email Accounts Section -->
+<section style="padding: 80px 0; background: var(--gray-light);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Official Email Accounts</h2>
+            <p class="section-subtitle">Access your department email account</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-top: 50px;">
+            <!-- Info Email -->
+            <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                 onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'; this.style.transform='translateY(-5px)'"
+                 onmouseout="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+                <div style="height: 5px; background: linear-gradient(135deg, var(--primary-green), var(--green-light));"></div>
+                <div style="padding: 35px;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);">
+                        <i class="fas fa-info-circle" style="font-size: 32px; color: white;"></i>
+                    </div>
+                    <h3 style="color: var(--primary-green); text-align: center; margin-bottom: 10px; font-size: 24px;">General Information</h3>
+                    <div style="background: var(--gray-light); padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+                        <i class="fas fa-envelope" style="color: var(--primary-green); margin-right: 8px;"></i>
+                        <strong style="color: var(--gray-dark); font-size: 18px;">info@apmc.com.np</strong>
+                    </div>
+                    <p style="color: var(--gray-medium); margin-bottom: 20px; text-align: center; line-height: 1.6;">
+                        <strong>Purpose:</strong> General inquiries, customer queries, and business information requests.
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 25px; color: var(--gray-dark);">
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Send & Receive Emails
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Attachment Support (up to 25MB)
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Email Filtering & Labels
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Mobile & Desktop Access
+                        </li>
+                    </ul>
+                    <a href="https://mail.apmc.com.np" target="_blank"
+                       style="display: block; width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; text-align: center; border-radius: 8px; text-decoration: none; font-weight: 600; transition: var(--transition); margin-bottom: 10px;"
+                       onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(40, 167, 69, 0.3)'"
+                       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        <i class="fas fa-sign-in-alt"></i> Login to Webmail
+                    </a>
+                    <button onclick="copyEmail('info@apmc.com.np')"
+                            style="width: 100%; padding: 12px; background: white; color: var(--primary-green); border: 2px solid var(--primary-green); border-radius: 8px; font-weight: 600; cursor: pointer; transition: var(--transition);"
+                            onmouseover="this.style.background='var(--primary-green)'; this.style.color='white'"
+                            onmouseout="this.style.background='white'; this.style.color='var(--primary-green)'">
+                        <i class="fas fa-copy"></i> Copy Email Address
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Email -->
+            <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                 onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'; this.style.transform='translateY(-5px)'"
+                 onmouseout="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+                <div style="height: 5px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light));"></div>
+                <div style="padding: 35px;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);">
+                        <i class="fas fa-user-shield" style="font-size: 32px; color: white;"></i>
+                    </div>
+                    <h3 style="color: var(--primary-green); text-align: center; margin-bottom: 10px; font-size: 24px;">Administration</h3>
+                    <div style="background: var(--gray-light); padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+                        <i class="fas fa-envelope" style="color: var(--primary-yellow); margin-right: 8px;"></i>
+                        <strong style="color: var(--gray-dark); font-size: 18px;">admin@apmc.com.np</strong>
+                    </div>
+                    <p style="color: var(--gray-medium); margin-bottom: 20px; text-align: center; line-height: 1.6;">
+                        <strong>Purpose:</strong> Administrative tasks, system notifications, and internal management.
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 25px; color: var(--gray-dark);">
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Send & Receive Emails
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Attachment Support (up to 25MB)
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Email Filtering & Labels
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Mobile & Desktop Access
+                        </li>
+                    </ul>
+                    <a href="https://mail.apmc.com.np" target="_blank"
+                       style="display: block; width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); color: white; text-align: center; border-radius: 8px; text-decoration: none; font-weight: 600; transition: var(--transition); margin-bottom: 10px;"
+                       onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(255, 215, 0, 0.3)'"
+                       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        <i class="fas fa-sign-in-alt"></i> Login to Webmail
+                    </a>
+                    <button onclick="copyEmail('admin@apmc.com.np')"
+                            style="width: 100%; padding: 12px; background: white; color: var(--primary-yellow); border: 2px solid var(--primary-yellow); border-radius: 8px; font-weight: 600; cursor: pointer; transition: var(--transition);"
+                            onmouseover="this.style.background='var(--primary-yellow)'; this.style.color='white'"
+                            onmouseout="this.style.background='white'; this.style.color='var(--primary-yellow)'">
+                        <i class="fas fa-copy"></i> Copy Email Address
+                    </button>
+                </div>
+            </div>
+
+            <!-- Support Email -->
+            <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                 onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'; this.style.transform='translateY(-5px)'"
+                 onmouseout="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+                <div style="height: 5px; background: linear-gradient(135deg, var(--primary-green), var(--green-light));"></div>
+                <div style="padding: 35px;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);">
+                        <i class="fas fa-headset" style="font-size: 32px; color: white;"></i>
+                    </div>
+                    <h3 style="color: var(--primary-green); text-align: center; margin-bottom: 10px; font-size: 24px;">Customer Support</h3>
+                    <div style="background: var(--gray-light); padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+                        <i class="fas fa-envelope" style="color: var(--primary-green); margin-right: 8px;"></i>
+                        <strong style="color: var(--gray-dark); font-size: 18px;">support@apmc.com.np</strong>
+                    </div>
+                    <p style="color: var(--gray-medium); margin-bottom: 20px; text-align: center; line-height: 1.6;">
+                        <strong>Purpose:</strong> Customer support tickets, technical assistance, and issue resolution.
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 25px; color: var(--gray-dark);">
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Send & Receive Emails
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Attachment Support (up to 25MB)
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Email Filtering & Labels
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Mobile & Desktop Access
+                        </li>
+                    </ul>
+                    <a href="https://mail.apmc.com.np" target="_blank"
+                       style="display: block; width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; text-align: center; border-radius: 8px; text-decoration: none; font-weight: 600; transition: var(--transition); margin-bottom: 10px;"
+                       onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(40, 167, 69, 0.3)'"
+                       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        <i class="fas fa-sign-in-alt"></i> Login to Webmail
+                    </a>
+                    <button onclick="copyEmail('support@apmc.com.np')"
+                            style="width: 100%; padding: 12px; background: white; color: var(--primary-green); border: 2px solid var(--primary-green); border-radius: 8px; font-weight: 600; cursor: pointer; transition: var(--transition);"
+                            onmouseover="this.style.background='var(--primary-green)'; this.style.color='white'"
+                            onmouseout="this.style.background='white'; this.style.color='var(--primary-green)'">
+                        <i class="fas fa-copy"></i> Copy Email Address
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sales Email -->
+            <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                 onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'; this.style.transform='translateY(-5px)'"
+                 onmouseout="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+                <div style="height: 5px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light));"></div>
+                <div style="padding: 35px;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);">
+                        <i class="fas fa-chart-line" style="font-size: 32px; color: white;"></i>
+                    </div>
+                    <h3 style="color: var(--primary-green); text-align: center; margin-bottom: 10px; font-size: 24px;">Sales Department</h3>
+                    <div style="background: var(--gray-light); padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+                        <i class="fas fa-envelope" style="color: var(--primary-yellow); margin-right: 8px;"></i>
+                        <strong style="color: var(--gray-dark); font-size: 18px;">sales@apmc.com.np</strong>
+                    </div>
+                    <p style="color: var(--gray-medium); margin-bottom: 20px; text-align: center; line-height: 1.6;">
+                        <strong>Purpose:</strong> Sales inquiries, quotations, order processing, and client communication.
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 25px; color: var(--gray-dark);">
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Send & Receive Emails
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Attachment Support (up to 25MB)
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Email Filtering & Labels
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Mobile & Desktop Access
+                        </li>
+                    </ul>
+                    <a href="https://mail.apmc.com.np" target="_blank"
+                       style="display: block; width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); color: white; text-align: center; border-radius: 8px; text-decoration: none; font-weight: 600; transition: var(--transition); margin-bottom: 10px;"
+                       onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(255, 215, 0, 0.3)'"
+                       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        <i class="fas fa-sign-in-alt"></i> Login to Webmail
+                    </a>
+                    <button onclick="copyEmail('sales@apmc.com.np')"
+                            style="width: 100%; padding: 12px; background: white; color: var(--primary-yellow); border: 2px solid var(--primary-yellow); border-radius: 8px; font-weight: 600; cursor: pointer; transition: var(--transition);"
+                            onmouseover="this.style.background='var(--primary-yellow)'; this.style.color='white'"
+                            onmouseout="this.style.background='white'; this.style.color='var(--primary-yellow)'">
+                        <i class="fas fa-copy"></i> Copy Email Address
+                    </button>
+                </div>
+            </div>
+
+            <!-- HR Email -->
+            <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                 onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'; this.style.transform='translateY(-5px)'"
+                 onmouseout="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+                <div style="height: 5px; background: linear-gradient(135deg, var(--primary-green), var(--green-light));"></div>
+                <div style="padding: 35px;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);">
+                        <i class="fas fa-users" style="font-size: 32px; color: white;"></i>
+                    </div>
+                    <h3 style="color: var(--primary-green); text-align: center; margin-bottom: 10px; font-size: 24px;">Human Resources</h3>
+                    <div style="background: var(--gray-light); padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+                        <i class="fas fa-envelope" style="color: var(--primary-green); margin-right: 8px;"></i>
+                        <strong style="color: var(--gray-dark); font-size: 18px;">hr@apmc.com.np</strong>
+                    </div>
+                    <p style="color: var(--gray-medium); margin-bottom: 20px; text-align: center; line-height: 1.6;">
+                        <strong>Purpose:</strong> Job applications, recruitment, employee queries, and HR matters.
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 25px; color: var(--gray-dark);">
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Send & Receive Emails
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Attachment Support (up to 25MB)
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Email Filtering & Labels
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Mobile & Desktop Access
+                        </li>
+                    </ul>
+                    <a href="https://mail.apmc.com.np" target="_blank"
+                       style="display: block; width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; text-align: center; border-radius: 8px; text-decoration: none; font-weight: 600; transition: var(--transition); margin-bottom: 10px;"
+                       onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(40, 167, 69, 0.3)'"
+                       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        <i class="fas fa-sign-in-alt"></i> Login to Webmail
+                    </a>
+                    <button onclick="copyEmail('hr@apmc.com.np')"
+                            style="width: 100%; padding: 12px; background: white; color: var(--primary-green); border: 2px solid var(--primary-green); border-radius: 8px; font-weight: 600; cursor: pointer; transition: var(--transition);"
+                            onmouseover="this.style.background='var(--primary-green)'; this.style.color='white'"
+                            onmouseout="this.style.background='white'; this.style.color='var(--primary-green)'">
+                        <i class="fas fa-copy"></i> Copy Email Address
+                    </button>
+                </div>
+            </div>
+
+            <!-- Billing Email -->
+            <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                 onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'; this.style.transform='translateY(-5px)'"
+                 onmouseout="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+                <div style="height: 5px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light));"></div>
+                <div style="padding: 35px;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);">
+                        <i class="fas fa-file-invoice-dollar" style="font-size: 32px; color: white;"></i>
+                    </div>
+                    <h3 style="color: var(--primary-green); text-align: center; margin-bottom: 10px; font-size: 24px;">Billing & Accounts</h3>
+                    <div style="background: var(--gray-light); padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+                        <i class="fas fa-envelope" style="color: var(--primary-yellow); margin-right: 8px;"></i>
+                        <strong style="color: var(--gray-dark); font-size: 18px;">billing@apmc.com.np</strong>
+                    </div>
+                    <p style="color: var(--gray-medium); margin-bottom: 20px; text-align: center; line-height: 1.6;">
+                        <strong>Purpose:</strong> Invoices, payment queries, billing issues, and financial matters.
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 25px; color: var(--gray-dark);">
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Send & Receive Emails
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Attachment Support (up to 25MB)
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Email Filtering & Labels
+                        </li>
+                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Mobile & Desktop Access
+                        </li>
+                    </ul>
+                    <a href="https://mail.apmc.com.np" target="_blank"
+                       style="display: block; width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); color: white; text-align: center; border-radius: 8px; text-decoration: none; font-weight: 600; transition: var(--transition); margin-bottom: 10px;"
+                       onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(255, 215, 0, 0.3)'"
+                       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        <i class="fas fa-sign-in-alt"></i> Login to Webmail
+                    </a>
+                    <button onclick="copyEmail('billing@apmc.com.np')"
+                            style="width: 100%; padding: 12px; background: white; color: var(--primary-yellow); border: 2px solid var(--primary-yellow); border-radius: 8px; font-weight: 600; cursor: pointer; transition: var(--transition);"
+                            onmouseover="this.style.background='var(--primary-yellow)'; this.style.color='white'"
+                            onmouseout="this.style.background='white'; this.style.color='var(--primary-yellow)'">
+                        <i class="fas fa-copy"></i> Copy Email Address
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Email Configuration Info -->
+<section style="padding: 80px 0;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Email Client Setup Guide</h2>
+            <p class="section-subtitle">Configure your email on desktop or mobile devices</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 50px;">
+            <!-- Incoming Mail (IMAP) -->
+            <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-left: 5px solid var(--primary-green);">
+                <h3 style="color: var(--primary-green); margin-bottom: 25px; font-size: 24px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-download"></i> Incoming Mail Server (IMAP)
+                </h3>
+                <div style="background: var(--gray-light); padding: 20px; border-radius: 8px; margin-bottom: 15px;">
+                    <div style="margin-bottom: 15px;">
+                        <strong style="color: var(--gray-dark);">Server:</strong>
+                        <div style="background: white; padding: 10px; border-radius: 5px; margin-top: 5px; font-family: monospace;">
+                            mail.apmc.com.np
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <strong style="color: var(--gray-dark);">Port:</strong>
+                        <div style="background: white; padding: 10px; border-radius: 5px; margin-top: 5px; font-family: monospace;">
+                            993 (SSL/TLS)
+                        </div>
+                    </div>
+                    <div>
+                        <strong style="color: var(--gray-dark);">Security:</strong>
+                        <div style="background: white; padding: 10px; border-radius: 5px; margin-top: 5px;">
+                            SSL/TLS Required
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Outgoing Mail (SMTP) -->
+            <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-left: 5px solid var(--primary-yellow);">
+                <h3 style="color: var(--primary-green); margin-bottom: 25px; font-size: 24px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-upload"></i> Outgoing Mail Server (SMTP)
+                </h3>
+                <div style="background: var(--gray-light); padding: 20px; border-radius: 8px; margin-bottom: 15px;">
+                    <div style="margin-bottom: 15px;">
+                        <strong style="color: var(--gray-dark);">Server:</strong>
+                        <div style="background: white; padding: 10px; border-radius: 5px; margin-top: 5px; font-family: monospace;">
+                            mail.apmc.com.np
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <strong style="color: var(--gray-dark);">Port:</strong>
+                        <div style="background: white; padding: 10px; border-radius: 5px; margin-top: 5px; font-family: monospace;">
+                            587 (STARTTLS)
+                        </div>
+                    </div>
+                    <div>
+                        <strong style="color: var(--gray-dark);">Security:</strong>
+                        <div style="background: white; padding: 10px; border-radius: 5px; margin-top: 5px;">
+                            STARTTLS Required
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Login Credentials -->
+        <div style="background: linear-gradient(135deg, rgba(40, 167, 69, 0.05), rgba(255, 215, 0, 0.05)); padding: 40px; border-radius: 15px; margin-top: 30px; border: 2px solid var(--primary-green);">
+            <h4 style="color: var(--primary-green); margin-bottom: 20px; font-size: 20px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-key"></i> Authentication Details
+            </h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <strong style="color: var(--gray-dark);">Username:</strong>
+                    <p style="color: var(--gray-medium); margin-top: 5px;">Your full email address (e.g., info@apmc.com.np)</p>
+                </div>
+                <div>
+                    <strong style="color: var(--gray-dark);">Password:</strong>
+                    <p style="color: var(--gray-medium); margin-top: 5px;">Your email account password</p>
+                </div>
+            </div>
+            <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 8px; border-left: 4px solid var(--primary-yellow);">
+                <strong style="color: var(--gray-dark);"><i class="fas fa-info-circle" style="color: var(--primary-yellow);"></i> Note:</strong>
+                <p style="color: var(--gray-medium); margin-top: 5px;">Use the same credentials for both incoming and outgoing mail servers. Contact admin@apmc.com.np for password resets.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section style="padding: 80px 0; background: var(--gray-light);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Email Features</h2>
+            <p class="section-subtitle">Everything you need for professional communication</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 50px;">
+            <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                    <i class="fas fa-paperclip" style="font-size: 24px; color: white;"></i>
+                </div>
+                <h4 style="color: var(--gray-dark); margin-bottom: 10px;">File Attachments</h4>
+                <p style="color: var(--gray-medium); font-size: 14px;">Send and receive files up to 25MB per attachment</p>
+            </div>
+            
+            <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                    <i class="fas fa-mobile-alt" style="font-size: 24px; color: white;"></i>
+                </div>
+                <h4 style="color: var(--gray-dark); margin-bottom: 10px;">Mobile Access</h4>
+                <p style="color: var(--gray-medium); font-size: 14px;">Access your email on any smartphone or tablet</p>
+            </div>
+            
+            <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                    <i class="fas fa-shield-alt" style="font-size: 24px; color: white;"></i>
+                </div>
+                <h4 style="color: var(--gray-dark); margin-bottom: 10px;">Spam Protection</h4>
+                <p style="color: var(--gray-medium); font-size: 14px;">Advanced filtering to keep your inbox clean</p>
+            </div>
+            
+            <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                    <i class="fas fa-database" style="font-size: 24px; color: white;"></i>
+                </div>
+                <h4 style="color: var(--gray-dark); margin-bottom: 10px;">Unlimited Storage</h4>
+                <p style="color: var(--gray-medium); font-size: 14px;">Never worry about running out of space</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function copyEmail(email) {
+    navigator.clipboard.writeText(email).then(function() {
+        // Create success message
+        const message = document.createElement('div');
+        message.textContent = 'Email address copied: ' + email;
+        message.style.cssText = 'position: fixed; top: 20px; right: 20px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; padding: 15px 25px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 9999; font-weight: 600;';
+        document.body.appendChild(message);
+        
+        setTimeout(function() {
+            message.style.transition = 'opacity 0.5s';
+            message.style.opacity = '0';
+            setTimeout(function() {
+                document.body.removeChild(message);
+            }, 500);
+        }, 2000);
+    }, function(err) {
+        alert('Failed to copy email address');
+    });
+}
+</script>
+{% endblock %}

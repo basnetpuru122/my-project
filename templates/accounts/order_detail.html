@@ -1,0 +1,845 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order #{{ order.order_number }} - A.P. Enterprises{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --primary-yellow: #FFD700;
+        --primary-green: #28a745;
+        --primary-white: #FFFFFF;
+        --gray-dark: #333;
+        --gray-medium: #666;
+        --gray-light: #f8f9fa;
+        --yellow-light: #fff4cc;
+        --green-light: #d4edda;
+        --transition: all 0.3s ease;
+    }
+
+    .order-detail-container {
+        max-width: 1400px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .breadcrumb {
+        background: var(--gray-light);
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .breadcrumb a {
+        color: var(--primary-green);
+        text-decoration: none;
+        transition: var(--transition);
+    }
+
+    .breadcrumb a:hover {
+        color: var(--gray-dark);
+    }
+
+    .breadcrumb-separator {
+        color: var(--gray-medium);
+    }
+
+    .order-header {
+        background: linear-gradient(135deg, var(--primary-green), var(--green-light));
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .order-header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .order-number {
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .order-status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+        background: var(--primary-white);
+    }
+
+    .status-pending {
+        color: #856404;
+    }
+
+    .status-confirmed {
+        color: var(--primary-green);
+    }
+
+    .status-processing {
+        color: #084298;
+    }
+
+    .status-shipped {
+        color: #41464b;
+    }
+
+    .status-delivered {
+        color: var(--primary-green);
+    }
+
+    .status-cancelled {
+        color: #dc3545;
+    }
+
+    .status-refunded {
+        color: #6c757d;
+    }
+
+    .order-meta {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .meta-icon {
+        font-size: 20px;
+        opacity: 0.9;
+    }
+
+    .meta-content {
+        flex: 1;
+    }
+
+    .meta-label {
+        font-size: 12px;
+        opacity: 0.8;
+        margin-bottom: 3px;
+    }
+
+    .meta-value {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .main-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 30px;
+    }
+
+    .card {
+        background: var(--primary-white);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+
+    .card-title {
+        font-size: 22px;
+        font-weight: bold;
+        color: var(--gray-dark);
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--gray-light);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .order-items {
+        margin-top: 20px;
+    }
+
+    .order-item {
+        display: flex;
+        gap: 15px;
+        padding: 15px;
+        background: var(--gray-light);
+        border-radius: 10px;
+        margin-bottom: 15px;
+        transition: var(--transition);
+    }
+
+    .order-item:hover {
+        background: #e9ecef;
+    }
+
+    .item-image {
+        width: 100px;
+        height: 100px;
+        border-radius: 8px;
+        background: var(--primary-white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .item-image img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .item-details {
+        flex: 1;
+    }
+
+    .item-name {
+        font-weight: 600;
+        color: var(--gray-dark);
+        margin-bottom: 5px;
+        font-size: 16px;
+    }
+
+    .item-sku {
+        font-size: 13px;
+        color: var(--gray-medium);
+        margin-bottom: 5px;
+    }
+
+    .item-quantity {
+        font-size: 14px;
+        color: var(--gray-medium);
+        margin-top: 8px;
+    }
+
+    .item-price {
+        text-align: right;
+    }
+
+    .item-unit-price {
+        font-size: 14px;
+        color: var(--gray-medium);
+        margin-bottom: 5px;
+    }
+
+    .item-total-price {
+        font-size: 20px;
+        font-weight: bold;
+        color: var(--primary-green);
+    }
+
+    .order-summary {
+        background: var(--gray-light);
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        font-size: 15px;
+    }
+
+    .summary-label {
+        color: var(--gray-medium);
+    }
+
+    .summary-value {
+        font-weight: 600;
+        color: var(--gray-dark);
+    }
+
+    .summary-total {
+        display: flex;
+        justify-content: space-between;
+        padding: 20px 0;
+        margin-top: 15px;
+        border-top: 2px solid #ddd;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .summary-total-label {
+        color: var(--gray-dark);
+    }
+
+    .summary-total-value {
+        color: var(--primary-green);
+    }
+
+    .info-row {
+        display: flex;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--gray-light);
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: var(--gray-dark);
+        min-width: 150px;
+    }
+
+    .info-value {
+        color: var(--gray-medium);
+        flex: 1;
+    }
+
+    .address-block {
+        color: var(--gray-dark);
+        line-height: 1.8;
+        padding: 15px;
+        background: var(--gray-light);
+        border-radius: 8px;
+    }
+
+    .address-block strong {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--gray-dark);
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--primary-green), var(--green-light));
+        color: white;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(40, 167, 69, 0.3);
+    }
+
+    .btn-secondary {
+        background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light));
+        color: var(--gray-dark);
+    }
+
+    .btn-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(255, 215, 0, 0.3);
+    }
+
+    .btn-outline {
+        background: var(--primary-white);
+        color: var(--primary-green);
+        border: 2px solid var(--primary-green);
+    }
+
+    .btn-outline:hover {
+        background: var(--primary-green);
+        color: white;
+    }
+
+    .btn-danger {
+        background: #dc3545;
+        color: white;
+    }
+
+    .btn-danger:hover {
+        background: #c82333;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(220, 53, 69, 0.3);
+    }
+
+    .timeline {
+        margin-top: 20px;
+    }
+
+    .timeline-item {
+        display: flex;
+        gap: 20px;
+        padding: 20px 0;
+        border-left: 3px solid var(--gray-light);
+        padding-left: 30px;
+        position: relative;
+    }
+
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -8px;
+        top: 25px;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: var(--gray-light);
+        border: 3px solid var(--primary-white);
+    }
+
+    .timeline-item.completed {
+        border-left-color: var(--primary-green);
+    }
+
+    .timeline-item.completed::before {
+        background: var(--primary-green);
+    }
+
+    .timeline-item.current {
+        border-left-color: var(--primary-yellow);
+    }
+
+    .timeline-item.current::before {
+        background: var(--primary-yellow);
+    }
+
+    .timeline-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        background: var(--gray-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: var(--gray-medium);
+    }
+
+    .timeline-item.completed .timeline-icon,
+    .timeline-item.current .timeline-icon {
+        background: linear-gradient(135deg, var(--primary-green), var(--green-light));
+        color: white;
+    }
+
+    .timeline-content {
+        flex: 1;
+    }
+
+    .timeline-title {
+        font-weight: bold;
+        color: var(--gray-dark);
+        margin-bottom: 5px;
+    }
+
+    .timeline-desc {
+        font-size: 14px;
+        color: var(--gray-medium);
+    }
+
+    .timeline-time {
+        font-size: 13px;
+        color: var(--gray-medium);
+        margin-top: 5px;
+    }
+
+    .alert {
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .alert-info {
+        background: var(--green-light);
+        color: var(--primary-green);
+        border-left: 4px solid var(--primary-green);
+    }
+
+    .alert-warning {
+        background: var(--yellow-light);
+        color: #856404;
+        border-left: 4px solid var(--primary-yellow);
+    }
+
+    @media (max-width: 992px) {
+        .main-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .order-meta {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .order-header {
+            padding: 20px;
+        }
+
+        .order-number {
+            font-size: 20px;
+        }
+
+        .card {
+            padding: 20px;
+        }
+
+        .item-image {
+            width: 80px;
+            height: 80px;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="order-detail-container">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="{% url 'pages:home' %}"><i class="fas fa-home"></i> Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="{% url 'accounts:dashboard' %}">Dashboard</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="{% url 'accounts:order_history' %}">Orders</a>
+        <span class="breadcrumb-separator">/</span>
+        <span>{{ order.order_number }}</span>
+    </div>
+
+    <!-- Order Header -->
+    <div class="order-header">
+        <div class="order-header-top">
+            <div>
+                <div style="font-size: 14px; opacity: 0.9; margin-bottom: 5px;">Order Number</div>
+                <div class="order-number">{{ order.order_number }}</div>
+            </div>
+            <div class="order-status-badge status-{{ order.status }}">
+                <i class="fas fa-circle"></i>
+                {{ order.get_status_display }}
+            </div>
+        </div>
+
+        <div class="order-meta">
+            <div class="meta-item">
+                <div class="meta-icon"><i class="fas fa-calendar"></i></div>
+                <div class="meta-content">
+                    <div class="meta-label">Order Date</div>
+                    <div class="meta-value">{{ order.created_at|date:"M d, Y" }}</div>
+                </div>
+            </div>
+
+            <div class="meta-item">
+                <div class="meta-icon"><i class="fas fa-credit-card"></i></div>
+                <div class="meta-content">
+                    <div class="meta-label">Payment Method</div>
+                    <div class="meta-value">{{ order.get_payment_method_display }}</div>
+                </div>
+            </div>
+
+            <div class="meta-item">
+                <div class="meta-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="meta-content">
+                    <div class="meta-label">Payment Status</div>
+                    <div class="meta-value">{{ order.get_payment_status_display }}</div>
+                </div>
+            </div>
+
+            <div class="meta-item">
+                <div class="meta-icon"><i class="fas fa-dollar-sign"></i></div>
+                <div class="meta-content">
+                    <div class="meta-label">Total Amount</div>
+                    <div class="meta-value">NPR {{ order.total }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    {% if order.payment_method == 'cod' and order.payment_status == 'pending' %}
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle" style="font-size: 20px;"></i>
+        <span>Payment will be collected when your order is delivered (Cash on Delivery).</span>
+    </div>
+    {% endif %}
+
+    {% if order.status == 'cancelled' %}
+    <div class="alert alert-warning">
+        <i class="fas fa-exclamation-triangle" style="font-size: 20px;"></i>
+        <span>This order has been cancelled. If you have any questions, please contact our support team.</span>
+    </div>
+    {% endif %}
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+        <!-- Left Column -->
+        <div>
+            <!-- Order Items -->
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-shopping-bag"></i> Order Items
+                </h2>
+
+                <div class="order-items">
+                    {% for item in order.items.all %}
+                    <div class="order-item">
+                        <div class="item-image">
+                            {% if item.product and item.product.images.all %}
+                            <img src="{{ item.product.images.first.image.url }}" alt="{{ item.product_name }}">
+                            {% else %}
+                            <i class="fas fa-image" style="font-size: 40px; color: var(--gray-medium);"></i>
+                            {% endif %}
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">{{ item.product_name }}</div>
+                            <div class="item-sku">SKU: {{ item.product_sku }}</div>
+                            <div class="item-quantity">
+                                <i class="fas fa-box"></i> Quantity: {{ item.quantity }}
+                            </div>
+                        </div>
+                        <div class="item-price">
+                            <div class="item-unit-price">NPR {{ item.price }} each</div>
+                            <div class="item-total-price">NPR {{ item.total }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <div class="summary-row">
+                        <span class="summary-label">Subtotal:</span>
+                        <span class="summary-value">NPR {{ order.subtotal }}</span>
+                    </div>
+                    {% if order.discount_amount %}
+                    <div class="summary-row">
+                        <span class="summary-label">Discount:</span>
+                        <span class="summary-value" style="color: #dc3545;">- NPR {{ order.discount_amount }}</span>
+                    </div>
+                    {% endif %}
+                    <div class="summary-row">
+                        <span class="summary-label">Shipping:</span>
+                        <span class="summary-value">
+                            {% if order.shipping_cost %}
+                            NPR {{ order.shipping_cost }}
+                            {% else %}
+                            Free
+                            {% endif %}
+                        </span>
+                    </div>
+                    {% if order.tax_amount %}
+                    <div class="summary-row">
+                        <span class="summary-label">Tax:</span>
+                        <span class="summary-value">NPR {{ order.tax_amount }}</span>
+                    </div>
+                    {% endif %}
+                    <div class="summary-total">
+                        <span class="summary-total-label">Total:</span>
+                        <span class="summary-total-value">NPR {{ order.total }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Timeline -->
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-history"></i> Order Timeline
+                </h2>
+
+                <div class="timeline">
+                    <div class="timeline-item completed">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Order Placed</div>
+                            <div class="timeline-desc">Your order has been received</div>
+                            <div class="timeline-time">{{ order.created_at|date:"F d, Y H:i" }}</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item {% if order.status == 'confirmed' or order.status == 'processing' or order.status == 'shipped' or order.status == 'delivered' %}completed{% elif order.status == 'pending' %}current{% endif %}">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Order Confirmed</div>
+                            <div class="timeline-desc">We've confirmed your order</div>
+                            {% if order.status != 'pending' %}
+                            <div class="timeline-time">{{ order.updated_at|date:"F d, Y H:i" }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="timeline-item {% if order.status == 'processing' or order.status == 'shipped' or order.status == 'delivered' %}completed{% elif order.status == 'confirmed' %}current{% endif %}">
+                        <div class="timeline-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Processing</div>
+                            <div class="timeline-desc">We're preparing your order</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item {% if order.status == 'shipped' or order.status == 'delivered' %}completed{% elif order.status == 'processing' %}current{% endif %}">
+                        <div class="timeline-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Shipped</div>
+                            <div class="timeline-desc">Your order is on its way</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item {% if order.status == 'delivered' %}completed{% elif order.status == 'shipped' %}current{% endif %}">
+                        <div class="timeline-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Delivered</div>
+                            <div class="timeline-desc">Order delivered successfully</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div>
+            <!-- Shipping Address -->
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-map-marker-alt"></i> Shipping Address
+                </h2>
+
+                <div class="address-block">
+                    <strong>{{ order.shipping_full_name }}</strong>
+                    {{ order.shipping_phone }}<br>
+                    {{ order.shipping_address }}<br>
+                    {{ order.shipping_city }}, {{ order.shipping_state }}<br>
+                    {{ order.shipping_country }} - {{ order.shipping_postal_code }}
+                </div>
+            </div>
+
+            <!-- Billing Address -->
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-file-invoice"></i> Billing Address
+                </h2>
+
+                <div class="address-block">
+                    <strong>{{ order.billing_full_name }}</strong>
+                    {{ order.billing_email }}<br>
+                    {{ order.billing_phone }}<br>
+                    {{ order.billing_address }}<br>
+                    {{ order.billing_city }}, {{ order.billing_state }}<br>
+                    {{ order.billing_country }} - {{ order.billing_postal_code }}
+                </div>
+            </div>
+
+            <!-- Payment Information -->
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-credit-card"></i> Payment Information
+                </h2>
+
+                <div class="info-row">
+                    <span class="info-label">Payment Method:</span>
+                    <span class="info-value">{{ order.get_payment_method_display }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Payment Status:</span>
+                    <span class="info-value">
+                        <span class="status-badge status-{{ order.payment_status }}" style="padding: 5px 12px; font-size: 12px;">
+                            {{ order.get_payment_status_display }}
+                        </span>
+                    </span>
+                </div>
+
+                {% if order.payment_id %}
+                <div class="info-row">
+                    <span class="info-label">Transaction ID:</span>
+                    <span class="info-value" style="font-family: monospace;">{{ order.payment_id }}</span>
+                </div>
+                {% endif %}
+
+                {% if order.order_notes %}
+                <div class="info-row">
+                    <span class="info-label">Order Notes:</span>
+                    <span class="info-value">{{ order.order_notes }}</span>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Actions -->
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-cog"></i> Actions
+                </h2>
+
+                <div class="action-buttons">
+                    <a href="{% url 'orders:generate_invoice' order.order_number %}" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Download Invoice
+                    </a>
+
+                    {% if order.status == 'delivered' %}
+                    <a href="{% url 'orders:request_refund' order.order_number %}" class="btn btn-secondary">
+                        <i class="fas fa-undo"></i> Request Refund
+                    </a>
+                    {% endif %}
+
+                    <a href="{% url 'accounts:order_history' %}" class="btn btn-outline">
+                        <i class="fas fa-list"></i> All Orders
+                    </a>
+
+                    {% if order.status == 'pending' %}
+                    <button class="btn btn-danger" onclick="if(confirm('Are you sure you want to cancel this order?')) alert('Cancel functionality will be implemented');">
+                        <i class="fas fa-times"></i> Cancel Order
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Contact Support -->
+            <div class="card" style="background: var(--green-light); border-left: 4px solid var(--primary-green);">
+                <h3 style="color: var(--primary-green); margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-headset"></i> Need Help?
+                </h3>
+                <p style="color: var(--gray-dark); margin-bottom: 15px; line-height: 1.6;">
+                    If you have any questions about your order, feel free to contact our support team.
+                </p>
+                <a href="{% url 'pages:contact' %}" class="btn btn-primary">
+                    <i class="fas fa-envelope"></i> Contact Support
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

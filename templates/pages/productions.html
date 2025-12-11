@@ -1,0 +1,339 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Productions - A.P. Enterprises{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--primary-green), var(--green-light)); padding: 80px 0; text-align: center; color: white;">
+    <div class="container">
+        <h1 style="font-size: 48px; margin-bottom: 15px;"><i class="fas fa-industry"></i> Production Services</h1>
+        <p style="font-size: 20px; opacity: 0.9;">High-Quality Manufacturing & Production Solutions</p>
+    </div>
+</section>
+
+<!-- Custom Page Content -->
+{% if page %}
+<section style="padding: 60px 0;">
+    <div class="container">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <h2 style="color: var(--primary-green); margin-bottom: 30px; text-align: center; font-size: 32px;">{{ page.title }}</h2>
+            <div style="line-height: 1.8; color: var(--gray-dark); font-size: 16px;">
+                {{ page.content|safe }}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Production Services Info -->
+<section style="padding: 80px 0; background: var(--gray-light);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Our Production Capabilities</h2>
+            <p class="section-subtitle">State-of-the-art facilities and expert craftsmanship</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 50px;">
+            <div style="background: white; padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition); border-top: 4px solid var(--primary-green);"
+                 onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px; box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3 style="color: var(--gray-dark); margin-bottom: 15px; font-size: 20px;">Modern Equipment</h3>
+                <p style="color: var(--gray-medium); line-height: 1.6;">Advanced machinery and technology for precision manufacturing.</p>
+            </div>
+            
+            <div style="background: white; padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition); border-top: 4px solid var(--primary-yellow);"
+                 onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px; box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3 style="color: var(--gray-dark); margin-bottom: 15px; font-size: 20px;">Skilled Workforce</h3>
+                <p style="color: var(--gray-medium); line-height: 1.6;">Experienced professionals dedicated to quality production.</p>
+            </div>
+            
+            <div style="background: white; padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition); border-top: 4px solid var(--primary-green);"
+                 onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px; box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 style="color: var(--gray-dark); margin-bottom: 15px; font-size: 20px;">Quality Assurance</h3>
+                <p style="color: var(--gray-medium); line-height: 1.6;">Strict quality control at every stage of production.</p>
+            </div>
+            
+            <div style="background: white; padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition); border-top: 4px solid var(--primary-yellow);"
+                 onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px; box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3 style="color: var(--gray-dark); margin-bottom: 15px; font-size: 20px;">On-Time Delivery</h3>
+                <p style="color: var(--gray-medium); line-height: 1.6;">Efficient production schedules ensuring timely completion.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Production Categories -->
+<section style="padding: 80px 0;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Production Services</h2>
+            <p class="section-subtitle">Comprehensive manufacturing solutions across various sectors</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-top: 50px;">
+            <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                 onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'; this.style.transform='translateY(-5px)'"
+                 onmouseout="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+                <div style="height: 5px; background: linear-gradient(135deg, var(--primary-green), var(--green-light));"></div>
+                <div style="padding: 35px;">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.05)); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <i class="fas fa-tshirt" style="font-size: 28px; color: var(--primary-green);"></i>
+                    </div>
+                    <h3 style="color: var(--gray-dark); margin-bottom: 15px; font-size: 22px;">Garment Manufacturing</h3>
+                    <p style="color: var(--gray-medium); line-height: 1.7; margin-bottom: 20px;">
+                        Full-service garment production from design to finished products. Specializing in custom clothing, uniforms, and fashion items.
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 20px;">
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Custom Design Services
+                        </li>
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Bulk Orders
+                        </li>
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Quality Fabrics
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                 onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'; this.style.transform='translateY(-5px)'"
+                 onmouseout="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+                <div style="height: 5px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light));"></div>
+                <div style="padding: 35px;">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05)); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <i class="fas fa-box" style="font-size: 28px; color: var(--primary-yellow);"></i>
+                    </div>
+                    <h3 style="color: var(--gray-dark); margin-bottom: 15px; font-size: 22px;">Packaging Production</h3>
+                    <p style="color: var(--gray-medium); line-height: 1.7; margin-bottom: 20px;">
+                        Custom packaging solutions including boxes, bags, and containers for various industries and product types.
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 20px;">
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Custom Branding
+                        </li>
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Eco-Friendly Options
+                        </li>
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Various Sizes
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                 onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'; this.style.transform='translateY(-5px)'"
+                 onmouseout="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+                <div style="height: 5px; background: linear-gradient(135deg, var(--primary-green), var(--green-light));"></div>
+                <div style="padding: 35px;">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.05)); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <i class="fas fa-candy-cane" style="font-size: 28px; color: var(--primary-green);"></i>
+                    </div>
+                    <h3 style="color: var(--gray-dark); margin-bottom: 15px; font-size: 22px;">Food Processing</h3>
+                    <p style="color: var(--gray-medium); line-height: 1.7; margin-bottom: 20px;">
+                        Hygienic food processing and packaging services for snacks, spices, and traditional food products.
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 20px;">
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Hygienic Facilities
+                        </li>
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Food Safety Standards
+                        </li>
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Custom Recipes
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                 onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'; this.style.transform='translateY(-5px)'"
+                 onmouseout="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+                <div style="height: 5px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light));"></div>
+                <div style="padding: 35px;">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05)); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <i class="fas fa-hands" style="font-size: 28px; color: var(--primary-yellow);"></i>
+                    </div>
+                    <h3 style="color: var(--gray-dark); margin-bottom: 15px; font-size: 22px;">Handicraft Production</h3>
+                    <p style="color: var(--gray-medium); line-height: 1.7; margin-bottom: 20px;">
+                        Traditional handicraft manufacturing including pottery, wood carving, and decorative items.
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 20px;">
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Skilled Artisans
+                        </li>
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Traditional Techniques
+                        </li>
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Custom Designs
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                 onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'; this.style.transform='translateY(-5px)'"
+                 onmouseout="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+                <div style="height: 5px; background: linear-gradient(135deg, var(--primary-green), var(--green-light));"></div>
+                <div style="padding: 35px;">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.05)); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <i class="fas fa-paint-brush" style="font-size: 28px; color: var(--primary-green);"></i>
+                    </div>
+                    <h3 style="color: var(--gray-dark); margin-bottom: 15px; font-size: 22px;">Printing Services</h3>
+                    <p style="color: var(--gray-medium); line-height: 1.7; margin-bottom: 20px;">
+                        Professional printing for packaging, labels, promotional materials, and branding needs.
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 20px;">
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> High-Quality Printing
+                        </li>
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Multiple Formats
+                        </li>
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-green);"></i> Fast Turnaround
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                 onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'; this.style.transform='translateY(-5px)'"
+                 onmouseout="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+                <div style="height: 5px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light));"></div>
+                <div style="padding: 35px;">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05)); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <i class="fas fa-wrench" style="font-size: 28px; color: var(--primary-yellow);"></i>
+                    </div>
+                    <h3 style="color: var(--gray-dark); margin-bottom: 15px; font-size: 22px;">Assembly Services</h3>
+                    <p style="color: var(--gray-medium); line-height: 1.7; margin-bottom: 20px;">
+                        Product assembly and contract manufacturing for various industries and applications.
+                    </p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 20px;">
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Precision Assembly
+                        </li>
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Quality Testing
+                        </li>
+                        <li style="padding: 8px 0; color: var(--gray-dark); display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-check" style="color: var(--primary-yellow);"></i> Flexible Capacity
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Production Products -->
+{% if products %}
+<section style="padding: 80px 0; background: var(--gray-light);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Our Production Portfolio</h2>
+            <p class="section-subtitle">Quality products manufactured in-house</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; margin-top: 50px;">
+            {% for product in products %}
+            <div style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: var(--transition);"
+                 onmouseover="this.style.boxShadow='0 8px 16px rgba(0,0,0,0.15)'; this.style.transform='translateY(-5px)'"
+                 onmouseout="this.style.boxShadow='0 4px 8px rgba(0,0,0,0.1)'; this.style.transform='translateY(0)'">
+                <div style="position: relative; height: 250px; overflow: hidden; background: var(--gray-light);">
+                    {% if product.images.first %}
+                    <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}" 
+                         style="width: 100%; height: 100%; object-fit: cover;">
+                    {% else %}
+                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--gray-medium); font-size: 48px;">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    {% endif %}
+                    
+                    {% if product.discount_percentage %}
+                    <span style="position: absolute; top: 10px; right: 10px; background: var(--primary-yellow); color: white; padding: 5px 10px; border-radius: 5px; font-weight: 600; font-size: 12px;">
+                        -{{ product.discount_percentage }}%
+                    </span>
+                    {% endif %}
+                </div>
+                
+                <div style="padding: 20px;">
+                    <h4 style="margin-bottom: 10px; height: 45px; overflow: hidden;">
+                        <a href="{% url 'store:product_detail' product.slug %}" 
+                           style="color: var(--gray-dark); text-decoration: none; font-size: 16px;"
+                           onmouseover="this.style.color='var(--primary-green)'"
+                           onmouseout="this.style.color='var(--gray-dark)'">
+                            {{ product.name }}
+                        </a>
+                    </h4>
+                    <div style="margin-bottom: 15px;">
+                        <span style="font-size: 22px; font-weight: 700; color: var(--primary-green);">NPR {{ product.price }}</span>
+                        {% if product.compare_price %}
+                        <span style="font-size: 16px; color: var(--gray-medium); text-decoration: line-through; margin-left: 8px;">NPR {{ product.compare_price }}</span>
+                        {% endif %}
+                    </div>
+                    <a href="{% url 'store:product_detail' product.slug %}" 
+                       style="display: block; width: 100%; padding: 12px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; text-align: center; border-radius: 5px; text-decoration: none; font-weight: 600; transition: var(--transition);"
+                       onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(40, 167, 69, 0.3)'"
+                       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        <i class="fas fa-eye"></i> View Details
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="{% url 'store:product_list' %}?category=productions" 
+               style="display: inline-block; padding: 16px 40px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 16px; transition: var(--transition); box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);"
+               onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(40, 167, 69, 0.4)'"
+               onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(40, 167, 69, 0.3)'">
+                <i class="fas fa-shopping-bag"></i> View All Products
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Call to Action -->
+<section style="padding: 80px 0; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; text-align: center;">
+    <div class="container">
+        <h2 style="font-size: 42px; margin-bottom: 20px;">Need Custom Production Services?</h2>
+        <p style="font-size: 20px; margin-bottom: 30px; opacity: 0.9;">Contact us to discuss your manufacturing requirements and get a free quote</p>
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'pages:contact' %}" 
+               style="display: inline-block; padding: 16px 40px; background: white; color: var(--primary-green); border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 16px; transition: var(--transition);"
+               onmouseover="this.style.background='var(--primary-yellow)'; this.style.color='white'"
+               onmouseout="this.style.background='white'; this.style.color='var(--primary-green)'">
+                <i class="fas fa-envelope"></i> Request Quote
+            </a>
+            <a href="{% url 'store:product_list' %}" 
+               style="display: inline-block; padding: 16px 40px; background: transparent; color: white; border: 2px solid white; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 16px; transition: var(--transition);"
+               onmouseover="this.style.background='white'; this.style.color='var(--primary-green)'"
+               onmouseout="this.style.background='transparent'; this.style.color='white'">
+                <i class="fas fa-shopping-bag"></i> Browse Products
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

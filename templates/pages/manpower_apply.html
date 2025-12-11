@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Job Application - A.P. Enterprises{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header" style="background: linear-gradient(135deg, var(--primary-green), var(--green-light)); padding: 60px 0; text-align: center; color: white;">
+    <div class="container">
+        <h1 style="font-size: 42px; margin-bottom: 10px;">Job Application Form</h1>
+        <p style="font-size: 18px; opacity: 0.9;">Fill out the form below to apply for a position</p>
+    </div>
+</section>
+
+<!-- Application Form -->
+<section style="padding: 80px 0; background: var(--gray-light);">
+    <div class="container">
+        <div style="max-width: 800px; margin: 0 auto; background: white; padding: 50px; border-radius: 15px; box-shadow: 0 8px 16px rgba(0,0,0,0.1);">
+            <h2 style="color: var(--primary-green); margin-bottom: 30px; text-align: center;">Submit Your Application</h2>
+            
+            <form method="post" enctype="multipart/form-data" style="margin-top: 40px;">
+                {% csrf_token %}
+                
+                <!-- Personal Information -->
+                <div style="margin-bottom: 40px;">
+                    <h3 style="color: var(--gray-dark); margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-yellow);">
+                        <i class="fas fa-user"></i> Personal Information
+                    </h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div style="grid-column: span 2;">
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px;">
+                                Full Name <span style="color: red;">*</span>
+                            </label>
+                            <input type="text" name="full_name" required 
+                                   style="width: 100%; padding: 12px 15px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 16px; transition: var(--transition);"
+                                   onfocus="this.style.borderColor='var(--primary-green)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'">
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px;">
+                                Email <span style="color: red;">*</span>
+                            </label>
+                            <input type="email" name="email" required 
+                                   style="width: 100%; padding: 12px 15px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 16px; transition: var(--transition);"
+                                   onfocus="this.style.borderColor='var(--primary-green)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'">
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px;">
+                                Phone <span style="color: red;">*</span>
+                            </label>
+                            <input type="tel" name="phone" required 
+                                   style="width: 100%; padding: 12px 15px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 16px; transition: var(--transition);"
+                                   onfocus="this.style.borderColor='var(--primary-green)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'">
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px;">
+                                Date of Birth <span style="color: red;">*</span>
+                            </label>
+                            <input type="date" name="date_of_birth" required 
+                                   style="width: 100%; padding: 12px 15px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 16px; transition: var(--transition);"
+                                   onfocus="this.style.borderColor='var(--primary-green)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'">
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px;">
+                                City <span style="color: red;">*</span>
+                            </label>
+                            <input type="text" name="city" required 
+                                   style="width: 100%; padding: 12px 15px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 16px; transition: var(--transition);"
+                                   onfocus="this.style.borderColor='var(--primary-green)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'">
+                        </div>
+                        
+                        <div style="grid-column: span 2;">
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px;">
+                                Address <span style="color: red;">*</span>
+                            </label>
+                            <textarea name="address" required rows="2"
+                                      style="width: 100%; padding: 12px 15px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 16px; resize: vertical; transition: var(--transition);"
+                                      onfocus="this.style.borderColor='var(--primary-green)'"
+                                      onblur="this.style.borderColor='var(--gray-border)'"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Position Details -->
+                <div style="margin-bottom: 40px;">
+                    <h3 style="color: var(--gray-dark); margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-yellow);">
+                        <i class="fas fa-briefcase"></i> Position Details
+                    </h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px;">
+                                Position Applied For <span style="color: red;">*</span>
+                            </label>
+                            <select name="position" required 
+                                    style="width: 100%; padding: 12px 15px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 16px; transition: var(--transition);"
+                                    onfocus="this.style.borderColor='var(--primary-green)'"
+                                    onblur="this.style.borderColor='var(--gray-border)'">
+                                <option value="">Select Position</option>
+                                <option value="Sales Executive">Sales Executive</option>
+                                <option value="Warehouse Manager">Warehouse Manager</option>
+                                <option value="Accountant">Accountant</option>
+                                <option value="Marketing Manager">Marketing Manager</option>
+                                <option value="Customer Service">Customer Service</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px;">
+                                Years of Experience <span style="color: red;">*</span>
+                            </label>
+                            <input type="number" name="experience_years" min="0" max="50" required 
+                                   style="width: 100%; padding: 12px 15px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 16px; transition: var(--transition);"
+                                   onfocus="this.style.borderColor='var(--primary-green)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'">
+                        </div>
+                        
+                        <div style="grid-column: span 2;">
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px;">
+                                Education <span style="color: red;">*</span>
+                            </label>
+                            <input type="text" name="education" required placeholder="e.g., Bachelor's in Business Administration"
+                                   style="width: 100%; padding: 12px 15px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 16px; transition: var(--transition);"
+                                   onfocus="this.style.borderColor='var(--primary-green)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'">
+                        </div>
+                        
+                        <div style="grid-column: span 2;">
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px;">
+                                Skills <span style="color: red;">*</span>
+                            </label>
+                            <textarea name="skills" required rows="3" placeholder="List your key skills separated by commas"
+                                      style="width: 100%; padding: 12px 15px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 16px; resize: vertical; transition: var(--transition);"
+                                      onfocus="this.style.borderColor='var(--primary-green)'"
+                                      onblur="this.style.borderColor='var(--gray-border)'"></textarea>
+                        </div>
+                        
+                        <div style="grid-column: span 2;">
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px;">
+                                Previous Employer (Optional)
+                            </label>
+                            <input type="text" name="previous_employer" placeholder="Company name and position"
+                                   style="width: 100%; padding: 12px 15px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 16px; transition: var(--transition);"
+                                   onfocus="this.style.borderColor='var(--primary-green)'"
+                                   onblur="this.style.borderColor='var(--gray-border)'">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Documents -->
+                <div style="margin-bottom: 40px;">
+                    <h3 style="color: var(--gray-dark); margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-yellow);">
+                        <i class="fas fa-file-upload"></i> Upload Documents
+                    </h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+                        <div>
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px;">
+                                Resume/CV <span style="color: red;">*</span>
+                            </label>
+                            <input type="file" name="resume" accept=".pdf,.doc,.docx" required 
+                                   style="width: 100%; padding: 12px 15px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 16px;">
+                            <small style="color: var(--gray-medium); display: block; margin-top: 5px;">Accepted formats: PDF, DOC, DOCX (Max 5MB)</small>
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px;">
+                                Photo (Optional)
+                            </label>
+                            <input type="file" name="photo" accept="image/*" 
+                                   style="width: 100%; padding: 12px 15px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 16px;">
+                            <small style="color: var(--gray-medium); display: block; margin-top: 5px;">Passport size photo (Max 2MB)</small>
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; color: var(--gray-dark); font-weight: 600; margin-bottom: 8px;">
+                                ID Proof (Optional)
+                            </label>
+                            <input type="file" name="id_proof" accept=".pdf,image/*" 
+                                   style="width: 100%; padding: 12px 15px; border: 2px solid var(--gray-border); border-radius: 5px; font-size: 16px;">
+                            <small style="color: var(--gray-medium); display: block; margin-top: 5px;">Citizenship or Passport copy (Max 2MB)</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <button type="submit" class="btn btn-lg btn-primary" style="padding: 15px 50px; font-size: 18px;">
+                        <i class="fas fa-paper-plane"></i> Submit Application
+                    </button>
+                    <br>
+                    <a href="{% url 'pages:manpower' %}" style="display: inline-block; margin-top: 20px; color: var(--gray-medium);">
+                        <i class="fas fa-arrow-left"></i> Back to Job Listings
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

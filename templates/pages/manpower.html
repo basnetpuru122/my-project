@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Manpower Services - A.P. Enterprises{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header" style="background: linear-gradient(135deg, var(--primary-green), var(--green-light)); padding: 80px 0; text-align: center; color: white;">
+    <div class="container">
+        <h1 style="font-size: 48px; margin-bottom: 15px;">Manpower Services</h1>
+        <p style="font-size: 20px; opacity: 0.9;">Join Our Growing Team - Career Opportunities</p>
+    </div>
+</section>
+
+<!-- Custom Page Content -->
+{% if page %}
+<section style="padding: 60px 0;">
+    <div class="container">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <h2 style="color: var(--primary-green); margin-bottom: 30px; text-align: center;">{{ page.title }}</h2>
+            <div style="line-height: 1.8; color: var(--gray-dark);">
+                {{ page.content|safe }}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Manpower Services Info -->
+<section style="padding: 80px 0; background: var(--gray-light);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why Work With Us?</h2>
+            <p class="section-subtitle">Join a company that values talent and growth</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 50px;">
+            <div style="background: white; padding: 40px; border-radius: 10px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px;">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3 style="color: var(--gray-dark); margin-bottom: 15px;">Career Growth</h3>
+                <p style="color: var(--gray-medium);">Opportunities for professional development and advancement</p>
+            </div>
+            
+            <div style="background: white; padding: 40px; border-radius: 10px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px;">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <h3 style="color: var(--gray-dark); margin-bottom: 15px;">Competitive Salary</h3>
+                <p style="color: var(--gray-medium);">Fair compensation and attractive benefits package</p>
+            </div>
+            
+            <div style="background: white; padding: 40px; border-radius: 10px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px;">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 style="color: var(--gray-dark); margin-bottom: 15px;">Team Environment</h3>
+                <p style="color: var(--gray-medium);">Work with dedicated professionals in a supportive culture</p>
+            </div>
+            
+            <div style="background: white; padding: 40px; border-radius: 10px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-light)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px;">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3 style="color: var(--gray-dark); margin-bottom: 15px;">Training Programs</h3>
+                <p style="color: var(--gray-medium);">Continuous learning and skill development opportunities</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Current Openings -->
+<section style="padding: 80px 0;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Current Job Openings</h2>
+            <p class="section-subtitle">Find your perfect role with us</p>
+        </div>
+        
+        <div style="max-width: 800px; margin: 50px auto 0;">
+            <div style="background: white; border: 2px solid var(--primary-yellow); border-radius: 10px; padding: 30px; margin-bottom: 20px;">
+                <h3 style="color: var(--primary-green); margin-bottom: 10px;">Sales Executive</h3>
+                <p style="color: var(--gray-medium); margin-bottom: 15px;"><i class="fas fa-map-marker-alt"></i> Kathmandu | <i class="fas fa-clock"></i> Full Time</p>
+                <p style="color: var(--gray-dark); margin-bottom: 20px;">Looking for experienced sales professionals to join our growing team.</p>
+                <a href="{% url 'pages:manpower_apply' %}" class="btn btn-primary">Apply Now</a>
+            </div>
+            
+            <div style="background: white; border: 2px solid var(--primary-green); border-radius: 10px; padding: 30px; margin-bottom: 20px;">
+                <h3 style="color: var(--primary-green); margin-bottom: 10px;">Warehouse Manager</h3>
+                <p style="color: var(--gray-medium); margin-bottom: 15px;"><i class="fas fa-map-marker-alt"></i> Kathmandu | <i class="fas fa-clock"></i> Full Time</p>
+                <p style="color: var(--gray-dark); margin-bottom: 20px;">Manage warehouse operations and inventory control systems.</p>
+                <a href="{% url 'pages:manpower_apply' %}" class="btn btn-primary">Apply Now</a>
+            </div>
+            
+            <div style="background: white; border: 2px solid var(--primary-yellow); border-radius: 10px; padding: 30px; margin-bottom: 20px;">
+                <h3 style="color: var(--primary-green); margin-bottom: 10px;">Accountant</h3>
+                <p style="color: var(--gray-medium); margin-bottom: 15px;"><i class="fas fa-map-marker-alt"></i> Kathmandu | <i class="fas fa-clock"></i> Full Time</p>
+                <p style="color: var(--gray-dark); margin-bottom: 20px;">Handle financial transactions and maintain accurate records.</p>
+                <a href="{% url 'pages:manpower_apply' %}" class="btn btn-primary">Apply Now</a>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <p style="font-size: 18px; color: var(--gray-medium); margin-bottom: 20px;">Don't see a position that matches your skills?</p>
+            <a href="{% url 'pages:manpower_apply' %}" class="btn btn-lg btn-outline" style="border-color: var(--primary-green); color: var(--primary-green);">
+                Submit General Application
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section style="padding: 80px 0; background: linear-gradient(135deg, var(--primary-green), var(--green-light)); color: white; text-align: center;">
+    <div class="container">
+        <h2 style="font-size: 42px; margin-bottom: 20px;">Ready to Join Our Team?</h2>
+        <p style="font-size: 20px; margin-bottom: 30px;">Take the first step towards an exciting career</p>
+        <a href="{% url 'pages:manpower_apply' %}" class="btn btn-lg btn-white">
+            <i class="fas fa-paper-plane"></i> Apply Now
+        </a>
+    </div>
+</section>
+{% endblock %}
